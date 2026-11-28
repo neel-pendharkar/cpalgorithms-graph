@@ -931,7 +931,10 @@
     const info = getChainInfo(state.selectedId);
     dom.focusBanner.classList.remove("hidden");
     dom.focusTitle.textContent = art.title;
-    dom.focusCounts.textContent = `(${info.transPrereqs.size} prerequisites · ${info.transUnlocks.size} unlocks)`;
+    let chainMins = art.estMinutes || 20;
+    for (const pid of info.transPrereqs) chainMins += state.byId.get(pid)?.estMinutes || 20;
+    for (const uid of info.transUnlocks) chainMins += state.byId.get(uid)?.estMinutes || 20;
+    dom.focusCounts.textContent = `(${info.transPrereqs.size} prerequisites · ${info.transUnlocks.size} unlocks · ${formatDuration(chainMins)})`;
   }
 
   function renderInspector() {
@@ -945,11 +948,12 @@
     dom.insCategory.style.borderColor = catInfo.color;
     dom.insLayer.textContent = `Layer ${a.layer}`;
     dom.insCoreBadge.classList.toggle("hidden", !a.core);
-    dom.insTime.textContent = `~${a.estMinutes || 20}m study`;
+    const estMins = a.estMinutes || 20;
+    if (dom.insTime) dom.insTime.textContent = `~${estMins}m study`;
     dom.insComplexity.textContent = a.complexity;
 
     dom.insTitle.textContent = a.title;
-    dom.insSubcat.textContent = a.subcategory;
+    dom.insSubcat.textContent = `${a.subcategory} · ~${estMins} min study`;
     dom.insExtLink.href = a.url;
     dom.insExtLink.textContent = `Open on ${a.sourceLabel || "cp-algorithms"} ↗`;
 
