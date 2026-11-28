@@ -2,11 +2,18 @@
   "meta": {
     "title": "cp-algorithms.com Curriculum Dependency Graph",
     "source": "https://cp-algorithms.com/navigation.html",
-    "articleCount": 163,
-    "coreCount": 74,
-    "categoryCount": 10
+    "articleCount": 194,
+    "cpAlgoCount": 163,
+    "foundationCount": 31,
+    "coreCount": 101,
+    "categoryCount": 11
   },
   "categories": [
+    {
+      "name": "Foundations",
+      "color": "#60a5fa",
+      "short": "Foundations"
+    },
     {
       "name": "Algebra",
       "color": "#a78bfa",
@@ -60,6 +67,11 @@
   ],
   "layers": [
     {
+      "id": -1,
+      "name": "Layer -1 — STL, Sorting & Pre-CP Foundations",
+      "subtitle": "Containers, classic sorts, prefix sums, two pointers & recursion (USACO Guide / Wikipedia / cppreference)"
+    },
+    {
       "id": 0,
       "name": "Layer 0 — Foundational Primitives",
       "subtitle": "Atomic building blocks, math axioms & base traversals"
@@ -82,14 +94,513 @@
   ],
   "articles": [
     {
+      "id": "foundations/fast-io",
+      "title": "Fast I/O (sync_with_stdio & cin.tie)",
+      "category": "Foundations",
+      "subcategory": "Language & Complexity",
+      "url": "https://usaco.guide/general/fast-io",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [],
+      "complexity": "O(1) per token",
+      "invariant": "Untying C++ streams from C stdio and flushing only at exit cuts I/O overhead on 10^5+ inputs.",
+      "cppNotes": "Put ios::sync_with_stdio(false); cin.tie(nullptr); at top of main() and use '\\n' instead of endl."
+    },
+    {
+      "id": "foundations/data-types",
+      "title": "Data Types & Integer Overflow",
+      "category": "Foundations",
+      "subcategory": "Language & Complexity",
+      "url": "https://usaco.guide/general/data-types",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [],
+      "complexity": "O(1)",
+      "invariant": "Signed 32-bit int overflows above ~2.14e9; products or prefix sums of 10^9 values require 64-bit long long.",
+      "cppNotes": "Cast 1LL * a * b before multiplying ints; use __int128 when products exceed 9e18."
+    },
+    {
+      "id": "foundations/time-complexity",
+      "title": "Time Complexity & Big-O",
+      "category": "Foundations",
+      "subcategory": "Language & Complexity",
+      "url": "https://usaco.guide/bronze/time-comp",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/data-types"
+      ],
+      "complexity": "~10^8 ops/sec",
+      "invariant": "Map constraint N to viable complexity: N <= 20 -> O(2^N), N <= 5000 -> O(N^2), N <= 2e5 -> O(N log N).",
+      "cppNotes": "Beware hidden log or constant factors inside loops (e.g. map lookup or string copy by value)."
+    },
+    {
+      "id": "foundations/arrays-vectors",
+      "title": "Arrays, Pairs & std::vector",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://usaco.guide/bronze/intro-ds",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/data-types"
+      ],
+      "complexity": "O(1) index, O(1) amort. push",
+      "invariant": "Contiguous dynamic memory doubles capacity on growth, giving cache-friendly O(1) random access.",
+      "cppNotes": "Call v.reserve(n) or vector<int> v(n) upfront; pass vectors by const& to avoid O(N) accidental copies."
+    },
+    {
+      "id": "foundations/strings-basics",
+      "title": "std::string & ASCII Basics",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://en.cppreference.com/w/cpp/string/basic_string",
+      "sourceLabel": "cppreference",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(1) index, O(N) slice",
+      "invariant": "Strings are mutable character arrays; lowercase ASCII letters map to [0..25] via c - 'a'.",
+      "cppNotes": "Beware s = s + c inside a loop (O(N^2) if not in-place); use s += c or s.push_back(c) for O(1) amortized."
+    },
+    {
+      "id": "foundations/linked-lists",
+      "title": "Linked Lists",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://en.wikipedia.org/wiki/Linked_list",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": false,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(1) splice, O(N) lookup",
+      "invariant": "Nodes store explicit next/prev pointers, allowing O(1) insertion/deletion given an iterator without shifting.",
+      "cppNotes": "In CP, array-backed nxt[i]/prv[i] indices are faster and safer than raw pointer new/delete."
+    },
+    {
+      "id": "foundations/stacks",
+      "title": "Stacks & Monotonic Stack",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://usaco.guide/gold/stacks",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(1) push/pop, O(N) monotonic",
+      "invariant": "LIFO order pops dominated elements once, finding nearest smaller/greater element on left or right in O(N) total.",
+      "cppNotes": "Use vector<int> as a stack for better cache locality and easy iteration; guard !st.empty() before st.back()."
+    },
+    {
+      "id": "foundations/queues-deques",
+      "title": "Queues & Deques (queue / deque)",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://en.cppreference.com/w/cpp/container/deque",
+      "sourceLabel": "cppreference",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(1) front/back ops",
+      "invariant": "FIFO queue processes items in arrival order; double-ended deque supports O(1) push/pop at both ends.",
+      "cppNotes": "std::deque has high constant memory per chunk; use a circular array or vector+head index in tight loops."
+    },
+    {
+      "id": "foundations/priority-queues",
+      "title": "Priority Queues (std::priority_queue)",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://usaco.guide/silver/priority-queues",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(log N) push/pop, O(1) top",
+      "invariant": "Binary heap maintains max (or min) element at root in an implicit array tree (children at 2i+1, 2i+2).",
+      "cppNotes": "std::priority_queue is a MAX-heap by default; use priority_queue<T, vector<T>, greater<T>> for min-heap."
+    },
+    {
+      "id": "foundations/binary-search-tree",
+      "title": "Binary Search Tree (BST)",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://en.wikipedia.org/wiki/Binary_search_tree",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(h) search/insert",
+      "invariant": "Every node key exceeds all keys in its left subtree and is less than all keys in its right subtree.",
+      "cppNotes": "Unbalanced BSTs degrade to O(N) on sorted input; balanced BSTs (RB-tree, Treap) maintain O(log N) height."
+    },
+    {
+      "id": "foundations/sets-maps",
+      "title": "Ordered Sets & Maps (set / map)",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://usaco.guide/bronze/intro-sets",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/binary-search-tree"
+      ],
+      "complexity": "O(log N) insert/erase/find",
+      "invariant": "Red-Black Tree keeps keys sorted dynamically, supporting predecessor/successor queries via lower_bound.",
+      "cppNotes": "ALWAYS call s.lower_bound(x), NEVER std::lower_bound(s.begin(), s.end(), x) which is O(N)!"
+    },
+    {
+      "id": "foundations/hashmaps",
+      "title": "Hashmaps & Anti-Hash (unordered_map)",
+      "category": "Foundations",
+      "subcategory": "Containers & Memory",
+      "url": "https://usaco.guide/gold/hashmaps",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(1) expected, O(N) hacked",
+      "invariant": "Hash tables map keys to buckets in O(1) expected time, but deterministic hashes can collide on adversarial inputs.",
+      "cppNotes": "Use custom splitmix64 hash struct or __gnu_pbds::gp_hash_table with randomized chrono seed to prevent CF hacks."
+    },
+    {
+      "id": "foundations/bubble-sort",
+      "title": "Bubble Sort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Bubble_sort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(N^2) time, O(1) space",
+      "invariant": "Each adjacent swap fixes exactly one inversion; total swaps equal the inversion count and pass count equals max leftward shift.",
+      "cppNotes": "Useful as a problem model (adjacent-swap count = inversions), never for actually sorting N > 5000."
+    },
+    {
+      "id": "foundations/selection-sort",
+      "title": "Selection Sort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Selection_sort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(N^2) cmp, <= N-1 swaps",
+      "invariant": "Selects the minimum remaining element per step, minimizing writes to <= N-1 swaps and mirroring permutation cycles.",
+      "cppNotes": "Not adaptive (always O(N^2) comparisons); minimum arbitrary swaps to sort a permutation is N - #cycles."
+    },
+    {
+      "id": "foundations/insertion-sort",
+      "title": "Insertion Sort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Insertion_sort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(N + inversions)",
+      "invariant": "Maintains a sorted prefix a[0..i-1] by shifting larger elements right; runs in linear O(N) time on nearly-sorted arrays.",
+      "cppNotes": "Used as the small-subarray cutoff inside Introsort (std::sort) and Timsort."
+    },
+    {
+      "id": "foundations/merge-sort",
+      "title": "Merge Sort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Merge_sort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/recursion-backtracking"
+      ],
+      "complexity": "O(N log N) worst-case, O(N) space",
+      "invariant": "Divide-and-conquer splits array in half and merges sorted halves stably; cross-half inversions are counted during merge().",
+      "cppNotes": "Merge Sort Tree stores sorted subarrays in Segment Tree nodes for O(log^2 N) range order-statistic queries."
+    },
+    {
+      "id": "foundations/quicksort",
+      "title": "Quicksort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Quicksort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/recursion-backtracking"
+      ],
+      "complexity": "O(N log N) avg, O(1) aux stack",
+      "invariant": "Partitions elements <= pivot vs > pivot around a random pivot so expected recursion depth is O(log N).",
+      "cppNotes": "Deterministic pivot choice is O(N^2) on sorted/adversarial arrays; std::sort switches to Heapsort if depth > 2 log N."
+    },
+    {
+      "id": "foundations/heapsort",
+      "title": "Heapsort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Heapsort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": false,
+      "deps": [
+        "foundations/priority-queues"
+      ],
+      "complexity": "O(N log N) worst-case, O(1) space",
+      "invariant": "Builds a max-heap in O(N) bottom-up via Floyd's heapify and repeatedly extracts max to the end in-place.",
+      "cppNotes": "Used as the worst-case fallback inside C++ Introsort (std::sort); std::make_heap / std::sort_heap in <algorithm>."
+    },
+    {
+      "id": "foundations/counting-sort",
+      "title": "Counting Sort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Counting_sort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/prefix-sums"
+      ],
+      "complexity": "O(N + K)",
+      "invariant": "Frequency counts plus prefix sums place each bounded integer key [0..K] directly at its final stable output index.",
+      "cppNotes": "Only viable when key range K is small (~10^6); forms the inner pass of Radix Sort and Suffix Array."
+    },
+    {
+      "id": "foundations/radix-sort",
+      "title": "Radix Sort",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://en.wikipedia.org/wiki/Radix_sort",
+      "sourceLabel": "Wikipedia",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/counting-sort"
+      ],
+      "complexity": "O(d * (N + B))",
+      "invariant": "Repeatedly applies stable Counting Sort from least-significant digit/component to most-significant digit.",
+      "cppNotes": "Use base B = 2^16 (2 passes for 32-bit ints) or pair-radix sort for O(N log N) Suffix Array construction."
+    },
+    {
+      "id": "foundations/library-sorting",
+      "title": "Library Sorting (std::sort / stable_sort)",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://usaco.guide/bronze/intro-sorting",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/insertion-sort",
+        "foundations/quicksort"
+      ],
+      "complexity": "O(N log N)",
+      "invariant": "std::sort (Introsort) guarantees O(N log N) worst-case; std::stable_sort (Merge Sort) preserves equal-key relative order.",
+      "cppNotes": "Sort vector with sort(v.begin(), v.end()); use greater<>() for descending order."
+    },
+    {
+      "id": "foundations/custom-comp-coord-comp",
+      "title": "Custom Comparators & Coordinate Compression",
+      "category": "Foundations",
+      "subcategory": "Sorting Algorithms",
+      "url": "https://usaco.guide/silver/sorting-custom",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/library-sorting"
+      ],
+      "complexity": "O(N log N)",
+      "invariant": "Comparators must define strict weak ordering (comp(x, x) == false); coordinate compression maps 10^9 values to [0..N-1].",
+      "cppNotes": "Compress via sort(vals.begin(), vals.end()); vals.erase(unique(...), vals.end()); then lower_bound."
+    },
+    {
+      "id": "foundations/prefix-sums",
+      "title": "Prefix Sums & Difference Arrays (1D)",
+      "category": "Foundations",
+      "subcategory": "Array Patterns",
+      "url": "https://usaco.guide/silver/prefix-sums",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(N) build, O(1) query",
+      "invariant": "pref[i] = sum a[0..i-1] answers range sums in O(1); difference array d[l]+=v, d[r+1]-=v applies range adds offline.",
+      "cppNotes": "Use 1-based pref[N+1] with pref[0] = 0 so sum(l..r) = pref[r] - pref[l-1] never hits negative indices."
+    },
+    {
+      "id": "foundations/prefix-sums-2d",
+      "title": "2D Prefix Sums",
+      "category": "Foundations",
+      "subcategory": "Array Patterns",
+      "url": "https://usaco.guide/silver/more-prefix-sums",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": false,
+      "deps": [
+        "foundations/prefix-sums"
+      ],
+      "complexity": "O(N*M) build, O(1) query",
+      "invariant": "Inclusion-exclusion on rectangle [1..r][1..c] gives submatrix sum p[r2][c2] - p[r1-1][c2] - p[r2][c1-1] + p[r1-1][c1-1].",
+      "cppNotes": "2D difference array updates four corners (+v at (r1,c1), (r2+1,c2+1); -v at (r1,c2+1), (r2+1,c1))."
+    },
+    {
+      "id": "foundations/two-pointers",
+      "title": "Two Pointers",
+      "category": "Foundations",
+      "subcategory": "Array Patterns",
+      "url": "https://usaco.guide/silver/two-pointers",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(N)",
+      "invariant": "When condition monotonicity holds, both left and right pointers move only forward, bounding total steps to 2N.",
+      "cppNotes": "Always check while (r < n && valid(...)) before advancing; remember to undo a[l] when incrementing l."
+    },
+    {
+      "id": "foundations/sliding-window",
+      "title": "Sliding Window",
+      "category": "Foundations",
+      "subcategory": "Array Patterns",
+      "url": "https://usaco.guide/gold/sliding-window",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/two-pointers",
+        "foundations/queues-deques"
+      ],
+      "complexity": "O(N)",
+      "invariant": "Maintains aggregate state over a fixed or variable contiguous subarray [l..r] as endpoints slide monotonically.",
+      "cppNotes": "Pair with a monotonic deque for O(N) sliding-window min/max or a frequency map for distinct-element windows."
+    },
+    {
+      "id": "foundations/recursion-backtracking",
+      "title": "Complete Search & Recursion",
+      "category": "Foundations",
+      "subcategory": "Paradigms & Graphs",
+      "url": "https://usaco.guide/bronze/complete-rec",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/time-complexity"
+      ],
+      "complexity": "O(branch^depth)",
+      "invariant": "Recursion decomposes a problem into base cases + smaller subproblems; backtracking undoes state changes on return.",
+      "cppNotes": "For all permutations of N <= 10, std::next_permutation on a sorted vector is cleaner than manual recursion."
+    },
+    {
+      "id": "foundations/simulation",
+      "title": "Simulation",
+      "category": "Foundations",
+      "subcategory": "Paradigms & Graphs",
+      "url": "https://usaco.guide/bronze/simulation",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": false,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "Problem-dependent",
+      "invariant": "Directly translate problem rules into faithful state transitions without skipping edge-case boundary updates.",
+      "cppNotes": "For grid directions, store dx[] = {-1,0,1,0}, dy[] = {0,1,0,-1} instead of 4 copy-pasted if-branches."
+    },
+    {
+      "id": "foundations/greedy-sorting",
+      "title": "Greedy Algorithms with Sorting",
+      "category": "Foundations",
+      "subcategory": "Paradigms & Graphs",
+      "url": "https://usaco.guide/silver/greedy-sorting",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/library-sorting"
+      ],
+      "complexity": "O(N log N)",
+      "invariant": "Sort items by a greedy key (e.g., earliest deadline / finish time) justified by an adjacent-swap exchange argument.",
+      "cppNotes": "Always test your greedy comparator against a small brute-force generator before trusting it."
+    },
+    {
+      "id": "foundations/graph-representation",
+      "title": "Graph Representation (Adj List / Matrix)",
+      "category": "Foundations",
+      "subcategory": "Paradigms & Graphs",
+      "url": "https://usaco.guide/bronze/intro-graphs",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
+      "complexity": "O(V + E) space (list)",
+      "invariant": "Adjacency list vector<vector<int>> stores E edges in O(V+E) memory; matrix uses O(V^2) for O(1) edge lookup.",
+      "cppNotes": "Use vector<vector<pair<int,int>>> adj(n) for weighted graphs; flatten to CSR or flat edge array only if tight on memory."
+    },
+    {
+      "id": "foundations/trees-basics",
+      "title": "Introduction to Rooted Trees",
+      "category": "Foundations",
+      "subcategory": "Paradigms & Graphs",
+      "url": "https://usaco.guide/silver/intro-tree",
+      "sourceLabel": "USACO Guide",
+      "layer": -1,
+      "core": true,
+      "deps": [
+        "foundations/graph-representation",
+        "foundations/recursion-backtracking"
+      ],
+      "complexity": "O(V) edges (V - 1)",
+      "invariant": "A connected acyclic graph has V-1 edges; rooting at node r defines unique parents, depths, and recursive subtrees.",
+      "cppNotes": "Pass (u, parent) in tree DFS instead of maintaining a visited[] array."
+    },
+    {
       "id": "algebra/binary-exp",
       "title": "Binary Exponentiation",
       "category": "Algebra",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/algebra/binary-exp.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/data-types",
+        "foundations/time-complexity"
+      ],
       "complexity": "O(log n)",
       "invariant": "Decompose exponent e in binary: a^e is the product of a^(2^k) over set bits k of e.",
       "cppNotes": "Always reduce base %= mod first; use uint64_t or __int128 for multiplication if mod > 2e9."
@@ -100,9 +611,12 @@
       "category": "Algebra",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/recursion-backtracking"
+      ],
       "complexity": "O(log min(a, b))",
       "invariant": "gcd(a, b) = gcd(b, a mod b) preserves the set of common divisors while shrinking arguments exponentially.",
       "cppNotes": "In C++17+, std::gcd(a, b) in <numeric> handles signed/unsigned safely; lcm(a, b) = a / gcd(a, b) * b avoids overflow."
@@ -113,6 +627,7 @@
       "category": "Algebra",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -128,6 +643,7 @@
       "category": "Algebra",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/algebra/linear-diophantine-equation.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -143,6 +659,7 @@
       "category": "Algebra",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/algebra/fibonacci-numbers.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -158,9 +675,13 @@
       "category": "Algebra",
       "subcategory": "Prime numbers",
       "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/arrays-vectors",
+        "foundations/time-complexity"
+      ],
       "complexity": "O(n log log n)",
       "invariant": "Every composite x <= n has a prime factor p <= sqrt(x), so crossing multiples of primes up to sqrt(n) marks all composites.",
       "cppNotes": "Use vector<bool> or bitset for memory efficiency; start inner loop at i * 1LL * i and use segmented sieve above 10^7."
@@ -171,6 +692,7 @@
       "category": "Algebra",
       "subcategory": "Prime numbers",
       "url": "https://cp-algorithms.com/algebra/prime-sieve-linear.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -186,6 +708,7 @@
       "category": "Algebra",
       "subcategory": "Prime numbers",
       "url": "https://cp-algorithms.com/algebra/primality_tests.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -202,6 +725,7 @@
       "category": "Algebra",
       "subcategory": "Prime numbers",
       "url": "https://cp-algorithms.com/algebra/factorization.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -219,6 +743,7 @@
       "category": "Algebra",
       "subcategory": "Number-theoretic functions",
       "url": "https://cp-algorithms.com/algebra/phi-function.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -235,6 +760,7 @@
       "category": "Algebra",
       "subcategory": "Number-theoretic functions",
       "url": "https://cp-algorithms.com/algebra/divisors.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -250,6 +776,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/module-inverse.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -266,6 +793,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/linear_congruence_equation.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -282,6 +810,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/chinese-remainder-theorem.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -298,6 +827,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/garners-algorithm.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -314,6 +844,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/factorial-modulo.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -330,12 +861,14 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/discrete-log.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
         "algebra/binary-exp",
         "algebra/euclid-algorithm",
-        "algebra/phi-function"
+        "algebra/phi-function",
+        "foundations/hashmaps"
       ],
       "complexity": "O(sqrt(m))",
       "invariant": "Baby-step Giant-step splits x = n*p - q into a^(np) == b * a^q (mod m) for meet-in-the-middle lookup.",
@@ -347,6 +880,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/primitive-root.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -364,6 +898,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/discrete-root.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -380,6 +915,7 @@
       "category": "Algebra",
       "subcategory": "Modular arithmetic",
       "url": "https://cp-algorithms.com/algebra/montgomery_multiplication.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -396,6 +932,7 @@
       "category": "Algebra",
       "subcategory": "Number systems",
       "url": "https://cp-algorithms.com/algebra/balanced-ternary.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
       "deps": [],
@@ -409,6 +946,7 @@
       "category": "Algebra",
       "subcategory": "Number systems",
       "url": "https://cp-algorithms.com/algebra/gray-code.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -424,9 +962,12 @@
       "category": "Algebra",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/algebra/bit-manipulation.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/data-types"
+      ],
       "complexity": "O(1) per op",
       "invariant": "Two's complement represents -x as ~x + 1, making x & -x isolate the lowest set bit.",
       "cppNotes": "Prefer 1ULL << k over 1 << k for k >= 31; use <bit> (popcount, countr_zero) in C++20 or __builtin_popcountll."
@@ -437,6 +978,7 @@
       "category": "Algebra",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/algebra/all-submasks.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -452,9 +994,13 @@
       "category": "Algebra",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/algebra/big-integer.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/arrays-vectors",
+        "foundations/data-types"
+      ],
       "complexity": "O(d^2) mul, O(d) add",
       "invariant": "Represent arbitrarily large integers in base 10^9 so each limb fits in 32 bits and limb products fit in 64 bits.",
       "cppNotes": "Use vector<uint32_t> with BASE = 1e9; store limbs little-endian and strip trailing zeros after subtraction or multiplication."
@@ -465,6 +1011,7 @@
       "category": "Algebra",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/algebra/fft.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
       "deps": [
@@ -482,6 +1029,7 @@
       "category": "Algebra",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/algebra/polynomial.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -498,6 +1046,7 @@
       "category": "Algebra",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/algebra/continued-fractions.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -513,6 +1062,7 @@
       "category": "Algebra",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/algebra/factoring-exp.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -530,9 +1080,14 @@
       "category": "Data Structures",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/stacks",
+        "foundations/queues-deques",
+        "foundations/sliding-window"
+      ],
       "complexity": "O(1) amortized",
       "invariant": "Store pairs (val, current_min) in a stack, or simulate a queue with two min-stacks to preserve O(1) extremum queries.",
       "cppNotes": "A monotonic deque gives sliding-window min/max in O(n) total without two-stack overhead."
@@ -543,10 +1098,12 @@
       "category": "Data Structures",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/data_structures/sparse-table.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "algebra/bit-manipulation"
+        "algebra/bit-manipulation",
+        "foundations/arrays-vectors"
       ],
       "complexity": "O(n log n) build, O(1) RMQ",
       "invariant": "Idempotent operations (min/max/gcd) allow overlapping power-of-two intervals [L, L+2^k) and [R-2^k+1, R] in O(1).",
@@ -558,9 +1115,12 @@
       "category": "Data Structures",
       "subcategory": "Trees",
       "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/arrays-vectors"
+      ],
       "complexity": "O(alpha(n)) amortized",
       "invariant": "Path compression flattens parent pointers while union-by-size/rank keeps tree height bounded by inverse Ackermann.",
       "cppNotes": "Initialize parent[i] = i and sz[i] = 1; skip path compression (use rollback stack) when DSU undo is needed."
@@ -571,10 +1131,12 @@
       "category": "Data Structures",
       "subcategory": "Trees",
       "url": "https://cp-algorithms.com/data_structures/fenwick.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "algebra/bit-manipulation"
+        "algebra/bit-manipulation",
+        "foundations/prefix-sums"
       ],
       "complexity": "O(log n)",
       "invariant": "Index i stores sum over (i - (i & -i), i], enabling prefix updates via i += i & -i and queries via i -= i & -i.",
@@ -586,9 +1148,13 @@
       "category": "Data Structures",
       "subcategory": "Trees",
       "url": "https://cp-algorithms.com/data_structures/sqrt_decomposition.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/arrays-vectors",
+        "foundations/prefix-sums"
+      ],
       "complexity": "O(sqrt(n)) per op",
       "invariant": "Partition array into blocks of size B ~ sqrt(n) so updates touch 1 block and range queries scan <= 2B ends + n/B blocks.",
       "cppNotes": "Mo's algorithm sorts offline queries by (l/B, r) with alternating r-direction (Hilbert order) to cut pointer moves."
@@ -599,10 +1165,12 @@
       "category": "Data Structures",
       "subcategory": "Trees",
       "url": "https://cp-algorithms.com/data_structures/segment_tree.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "num_methods/binary_search"
+        "num_methods/binary_search",
+        "foundations/arrays-vectors"
       ],
       "complexity": "O(log n) per op",
       "invariant": "Each internal node stores associative aggregates of a dyadic range; any [L, R] decomposes into O(log n) canonical nodes.",
@@ -614,10 +1182,12 @@
       "category": "Data Structures",
       "subcategory": "Trees",
       "url": "https://cp-algorithms.com/data_structures/treap.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
-        "data_structures/randomized_heap"
+        "data_structures/randomized_heap",
+        "foundations/binary-search-tree"
       ],
       "complexity": "O(log n) expected",
       "invariant": "Maintain BST order by key (or implicit size) and heap order by random priority; split and merge preserve both invariants.",
@@ -629,6 +1199,7 @@
       "category": "Data Structures",
       "subcategory": "Trees",
       "url": "https://cp-algorithms.com/data_structures/sqrt-tree.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -645,9 +1216,12 @@
       "category": "Data Structures",
       "subcategory": "Trees",
       "url": "https://cp-algorithms.com/data_structures/randomized_heap.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/priority-queues"
+      ],
       "complexity": "O(log n) expected",
       "invariant": "Randomly swapping left/right children on merge balances expected path length to O(log n) without height metadata.",
       "cppNotes": "Ideal for meldable priority queues (e.g., k-shortest paths Eppstein) where persistent or fast merge is required."
@@ -658,6 +1232,7 @@
       "category": "Data Structures",
       "subcategory": "Advanced",
       "url": "https://cp-algorithms.com/data_structures/deleting_in_log_n.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -674,9 +1249,13 @@
       "category": "Dynamic Programming",
       "subcategory": "Dynamic Programming",
       "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/recursion-backtracking",
+        "foundations/time-complexity"
+      ],
       "complexity": "Problem-dependent",
       "invariant": "Define states capturing sufficient history so optimal substructure and overlapping subproblems form an acyclic DAG.",
       "cppNotes": "Choose top-down memoization for sparse state spaces and bottom-up loops for tight constant factors and rolling arrays."
@@ -687,6 +1266,7 @@
       "category": "Dynamic Programming",
       "subcategory": "Dynamic Programming",
       "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -702,11 +1282,13 @@
       "category": "Dynamic Programming",
       "subcategory": "Dynamic Programming",
       "url": "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
         "dynamic_programming/intro-to-dp",
-        "num_methods/binary_search"
+        "num_methods/binary_search",
+        "foundations/insertion-sort"
       ],
       "complexity": "O(n log n)",
       "invariant": "Maintain d[len] = smallest possible tail of an increasing subsequence of length len, which remains strictly increasing.",
@@ -718,6 +1300,7 @@
       "category": "Dynamic Programming",
       "subcategory": "DP optimizations",
       "url": "https://cp-algorithms.com/dynamic_programming/divide-and-conquer-dp.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -734,6 +1317,7 @@
       "category": "Dynamic Programming",
       "subcategory": "DP optimizations",
       "url": "https://cp-algorithms.com/dynamic_programming/knuth-optimization.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -749,6 +1333,7 @@
       "category": "Dynamic Programming",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/dynamic_programming/profile-dynamics.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -765,6 +1350,7 @@
       "category": "Dynamic Programming",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/dynamic_programming/zero_matrix.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -781,9 +1367,13 @@
       "category": "String Processing",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/string/string-hashing.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/strings-basics",
+        "foundations/hashmaps"
+      ],
       "complexity": "O(n) build, O(1) substr",
       "invariant": "Polynomial rolling hash H(s) = sum s[i]*p^i mod M maps equal substrings to identical hashes with collision probability ~1/M.",
       "cppNotes": "Always use double hashing (two distinct mods like 10^9+7 and 10^9+9) or 2^64-1 Mersenne mod to avoid birthday/anti-hash tests."
@@ -794,10 +1384,12 @@
       "category": "String Processing",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/string/rabin-karp.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "string/string-hashing"
+        "string/string-hashing",
+        "foundations/sliding-window"
       ],
       "complexity": "O(n + m)",
       "invariant": "Precompute prefix hashes so any m-length window hash shifts in O(1) to match the pattern hash.",
@@ -809,10 +1401,12 @@
       "category": "String Processing",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/string/prefix-function.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "dynamic_programming/intro-to-dp"
+        "dynamic_programming/intro-to-dp",
+        "foundations/strings-basics"
       ],
       "complexity": "O(n)",
       "invariant": "pi[i] is the longest proper prefix of s[0..i] that is also a suffix; fallback jumps j = pi[j-1] decrease total potential.",
@@ -824,10 +1418,12 @@
       "category": "String Processing",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/string/z-function.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "dynamic_programming/intro-to-dp"
+        "dynamic_programming/intro-to-dp",
+        "foundations/strings-basics"
       ],
       "complexity": "O(n)",
       "invariant": "Maintain rightmost Z-box [l, r] matching s[0..r-l]; initialize z[i] = min(r - i, z[i - l]) before extending.",
@@ -839,11 +1435,13 @@
       "category": "String Processing",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/string/suffix-array.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
         "algebra/bit-manipulation",
-        "data_structures/sparse-table"
+        "data_structures/sparse-table",
+        "foundations/radix-sort"
       ],
       "complexity": "O(n log n)",
       "invariant": "Sort cyclic shifts of length 2^k via radix/counting sort on pairs (rank[i], rank[i + 2^k]), then build Kasai LCP in O(n).",
@@ -855,6 +1453,7 @@
       "category": "String Processing",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/string/aho_corasick.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -871,6 +1470,7 @@
       "category": "String Processing",
       "subcategory": "Advanced",
       "url": "https://cp-algorithms.com/string/suffix-tree-ukkonen.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -886,6 +1486,7 @@
       "category": "String Processing",
       "subcategory": "Advanced",
       "url": "https://cp-algorithms.com/string/suffix-automaton.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -902,6 +1503,7 @@
       "category": "String Processing",
       "subcategory": "Advanced",
       "url": "https://cp-algorithms.com/string/lyndon_factorization.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -917,9 +1519,13 @@
       "category": "String Processing",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/string/expression_parsing.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/strings-basics",
+        "foundations/stacks"
+      ],
       "complexity": "O(n)",
       "invariant": "Shunting-yard / recursive descent resolves operator precedence and associativity via separate value and operator stacks.",
       "cppNotes": "Distinguish unary +/- from binary +/- using a boolean may_be_unary flag right after '(' or an operator."
@@ -930,6 +1536,7 @@
       "category": "String Processing",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/string/manacher.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -945,6 +1552,7 @@
       "category": "String Processing",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/string/main_lorentz.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -960,6 +1568,7 @@
       "category": "Linear Algebra",
       "subcategory": "Matrices",
       "url": "https://cp-algorithms.com/linear_algebra/linear-system-gauss.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -975,6 +1584,7 @@
       "category": "Linear Algebra",
       "subcategory": "Matrices",
       "url": "https://cp-algorithms.com/linear_algebra/determinant-gauss.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -990,6 +1600,7 @@
       "category": "Linear Algebra",
       "subcategory": "Matrices",
       "url": "https://cp-algorithms.com/linear_algebra/determinant-kraut.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1006,6 +1617,7 @@
       "category": "Linear Algebra",
       "subcategory": "Matrices",
       "url": "https://cp-algorithms.com/linear_algebra/rank-matrix.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1021,6 +1633,7 @@
       "category": "Combinatorics",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/algebra/factorial-divisors.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -1036,9 +1649,12 @@
       "category": "Combinatorics",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/data-types"
+      ],
       "complexity": "O(n) precomp / O(1) query",
       "invariant": "C(n, k) counts k-subsets via Pascal's identity C(n, k) = C(n-1, k-1) + C(n-1, k) or n! / (k!(n-k)!).",
       "cppNotes": "For large n modulo prime p < n, use Lucas' theorem; for small k, compute prod_{i=1}^k (n-k+i)/i."
@@ -1049,6 +1665,7 @@
       "category": "Combinatorics",
       "subcategory": "Fundamentals",
       "url": "https://cp-algorithms.com/combinatorics/catalan-numbers.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1065,6 +1682,7 @@
       "category": "Combinatorics",
       "subcategory": "Techniques",
       "url": "https://cp-algorithms.com/combinatorics/inclusion-exclusion.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
       "deps": [],
@@ -1078,6 +1696,7 @@
       "category": "Combinatorics",
       "subcategory": "Techniques",
       "url": "https://cp-algorithms.com/combinatorics/burnside.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1095,6 +1714,7 @@
       "category": "Combinatorics",
       "subcategory": "Techniques",
       "url": "https://cp-algorithms.com/combinatorics/stars_and_bars.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1110,11 +1730,13 @@
       "category": "Combinatorics",
       "subcategory": "Techniques",
       "url": "https://cp-algorithms.com/combinatorics/generating_combinations.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
         "combinatorics/binomial-coefficients",
-        "algebra/gray-code"
+        "algebra/gray-code",
+        "foundations/recursion-backtracking"
       ],
       "complexity": "O(C(n, k) * k)",
       "invariant": "Incrementing the rightmost non-maximal index and resetting trailing indices visits all k-subsets in lexicographic order.",
@@ -1126,6 +1748,7 @@
       "category": "Combinatorics",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/combinatorics/bishops-on-chessboard.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -1142,6 +1765,7 @@
       "category": "Combinatorics",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/combinatorics/bracket_sequences.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1158,6 +1782,7 @@
       "category": "Combinatorics",
       "subcategory": "Tasks",
       "url": "https://cp-algorithms.com/combinatorics/counting_labeled_graphs.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1174,9 +1799,13 @@
       "category": "Numerical Methods",
       "subcategory": "Search",
       "url": "https://cp-algorithms.com/num_methods/binary_search.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/library-sorting",
+        "foundations/time-complexity"
+      ],
       "complexity": "O(log n)",
       "invariant": "Maintain monotonic predicate invariant P(lo) = false, P(hi) = true so shrinking [lo, hi] converges to the exact boundary.",
       "cppNotes": "For continuous binary search, run a fixed 80-100 iterations instead of while(hi - lo > eps) to avoid floating-point stalls."
@@ -1187,6 +1816,7 @@
       "category": "Numerical Methods",
       "subcategory": "Search",
       "url": "https://cp-algorithms.com/num_methods/ternary_search.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1202,6 +1832,7 @@
       "category": "Numerical Methods",
       "subcategory": "Search",
       "url": "https://cp-algorithms.com/num_methods/roots_newton.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -1217,6 +1848,7 @@
       "category": "Numerical Methods",
       "subcategory": "Search",
       "url": "https://cp-algorithms.com/num_methods/simulated_annealing.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
       "deps": [],
@@ -1230,6 +1862,7 @@
       "category": "Numerical Methods",
       "subcategory": "Integration",
       "url": "https://cp-algorithms.com/num_methods/simpson-integration.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -1245,9 +1878,12 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/basic-geometry.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/data-types"
+      ],
       "complexity": "O(1)",
       "invariant": "Dot product (a . b) encodes projection/angles while 2D cross product (a x b) encodes signed area and orientation.",
       "cppNotes": "Keep coordinates in long long (int64) whenever inputs are integers to avoid floating-point precision loss."
@@ -1258,6 +1894,7 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/segment-to-line.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1274,6 +1911,7 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/lines-intersection.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1289,6 +1927,7 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/check-segments-intersection.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1304,6 +1943,7 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/segments-intersection.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1320,6 +1960,7 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/circle-line-intersection.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -1335,6 +1976,7 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/circle-circle-intersection.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1350,6 +1992,7 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/tangents-to-two-circles.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1365,10 +2008,12 @@
       "category": "Geometry",
       "subcategory": "Elementary operations",
       "url": "https://cp-algorithms.com/geometry/length-of-segments-union.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
-        "geometry/basic-geometry"
+        "geometry/basic-geometry",
+        "foundations/custom-comp-coord-comp"
       ],
       "complexity": "O(n log n)",
       "invariant": "Klee's sweep sorts 1D endpoints (+1 start, -1 end) and sums gap lengths whenever active interval count > 0.",
@@ -1380,6 +2025,7 @@
       "category": "Geometry",
       "subcategory": "Polygons",
       "url": "https://cp-algorithms.com/geometry/oriented-triangle-area.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1395,6 +2041,7 @@
       "category": "Geometry",
       "subcategory": "Polygons",
       "url": "https://cp-algorithms.com/geometry/area-of-simple-polygon.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -1410,6 +2057,7 @@
       "category": "Geometry",
       "subcategory": "Polygons",
       "url": "https://cp-algorithms.com/geometry/point-in-convex-polygon.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1426,6 +2074,7 @@
       "category": "Geometry",
       "subcategory": "Polygons",
       "url": "https://cp-algorithms.com/geometry/minkowski.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1441,6 +2090,7 @@
       "category": "Geometry",
       "subcategory": "Polygons",
       "url": "https://cp-algorithms.com/geometry/picks-theorem.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1457,6 +2107,7 @@
       "category": "Geometry",
       "subcategory": "Polygons",
       "url": "https://cp-algorithms.com/geometry/lattice-points.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1473,10 +2124,12 @@
       "category": "Geometry",
       "subcategory": "Convex hull",
       "url": "https://cp-algorithms.com/geometry/convex-hull.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
-        "geometry/oriented-triangle-area"
+        "geometry/oriented-triangle-area",
+        "foundations/custom-comp-coord-comp"
       ],
       "complexity": "O(n log n)",
       "invariant": "Andrew's monotone chain sorts points by (x, y) and builds lower/upper hulls popping non-CCW right turns.",
@@ -1488,6 +2141,7 @@
       "category": "Geometry",
       "subcategory": "Convex hull",
       "url": "https://cp-algorithms.com/geometry/convex_hull_trick.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -1505,10 +2159,12 @@
       "category": "Geometry",
       "subcategory": "Sweep-line",
       "url": "https://cp-algorithms.com/geometry/intersecting_segments.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
-        "geometry/check-segments-intersection"
+        "geometry/check-segments-intersection",
+        "foundations/sets-maps"
       ],
       "complexity": "O(n log n)",
       "invariant": "Sweep-line maintains active segments sorted by y at current x; any intersecting pair must become adjacent in the set.",
@@ -1520,6 +2176,7 @@
       "category": "Geometry",
       "subcategory": "Planar graphs",
       "url": "https://cp-algorithms.com/geometry/planar.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1536,6 +2193,7 @@
       "category": "Geometry",
       "subcategory": "Planar graphs",
       "url": "https://cp-algorithms.com/geometry/point-location.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1552,11 +2210,13 @@
       "category": "Geometry",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/geometry/nearest_points.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
         "geometry/basic-geometry",
-        "dynamic_programming/intro-to-dp"
+        "dynamic_programming/intro-to-dp",
+        "foundations/merge-sort"
       ],
       "complexity": "O(n log n)",
       "invariant": "Divide-and-conquer merges halves by y-coordinate; each point in the 2d-wide center strip checks <= 7 neighbors.",
@@ -1568,6 +2228,7 @@
       "category": "Geometry",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/geometry/delaunay.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1584,6 +2245,7 @@
       "category": "Geometry",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/geometry/vertical_decomposition.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1600,6 +2262,7 @@
       "category": "Geometry",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/geometry/halfplane-intersection.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1616,6 +2279,7 @@
       "category": "Geometry",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/geometry/manhattan-distance.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
       "deps": [],
@@ -1629,6 +2293,7 @@
       "category": "Geometry",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/geometry/enclosing-circle.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1645,9 +2310,13 @@
       "category": "Graphs",
       "subcategory": "Graph traversal",
       "url": "https://cp-algorithms.com/graph/breadth-first-search.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/graph-representation",
+        "foundations/queues-deques"
+      ],
       "complexity": "O(V + E)",
       "invariant": "FIFO queue explores vertices in non-decreasing hop distance, guaranteeing shortest paths on unweighted graphs.",
       "cppNotes": "Mark visited when pushing to the queue (not when popping) to prevent duplicate enqueues."
@@ -1658,9 +2327,13 @@
       "category": "Graphs",
       "subcategory": "Graph traversal",
       "url": "https://cp-algorithms.com/graph/depth-first-search.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/graph-representation",
+        "foundations/recursion-backtracking"
+      ],
       "complexity": "O(V + E)",
       "invariant": "Recursion stack induces a DFS tree with tin/tout intervals where u is ancestor of v iff tin[u] <= tin[v] <= tout[u].",
       "cppNotes": "Watch recursion depth on paths of length 10^5-10^6; switch to iterative stack if stack limit is 8MB."
@@ -1671,6 +2344,7 @@
       "category": "Graphs",
       "subcategory": "Connected components, bridges, articulations points",
       "url": "https://cp-algorithms.com/graph/search-for-connected-components.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1687,6 +2361,7 @@
       "category": "Graphs",
       "subcategory": "Connected components, bridges, articulations points",
       "url": "https://cp-algorithms.com/graph/bridge-searching.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1702,6 +2377,7 @@
       "category": "Graphs",
       "subcategory": "Connected components, bridges, articulations points",
       "url": "https://cp-algorithms.com/graph/bridge-searching-online.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1719,6 +2395,7 @@
       "category": "Graphs",
       "subcategory": "Connected components, bridges, articulations points",
       "url": "https://cp-algorithms.com/graph/cutpoints.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1734,6 +2411,7 @@
       "category": "Graphs",
       "subcategory": "Connected components, bridges, articulations points",
       "url": "https://cp-algorithms.com/graph/strongly-connected-components.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -1750,6 +2428,7 @@
       "category": "Graphs",
       "subcategory": "Connected components, bridges, articulations points",
       "url": "https://cp-algorithms.com/graph/strong-orientation.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1766,6 +2445,7 @@
       "category": "Graphs",
       "subcategory": "Single-source shortest paths",
       "url": "https://cp-algorithms.com/graph/dijkstra.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1781,10 +2461,12 @@
       "category": "Graphs",
       "subcategory": "Single-source shortest paths",
       "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
-        "graph/dijkstra"
+        "graph/dijkstra",
+        "foundations/priority-queues"
       ],
       "complexity": "O((V + E) log V)",
       "invariant": "Min-heap extracts the globally closest unsettled vertex in O(log V); stale heap entries satisfy d > dist[v] and are skipped.",
@@ -1796,6 +2478,7 @@
       "category": "Graphs",
       "subcategory": "Single-source shortest paths",
       "url": "https://cp-algorithms.com/graph/bellman_ford.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1812,6 +2495,7 @@
       "category": "Graphs",
       "subcategory": "Single-source shortest paths",
       "url": "https://cp-algorithms.com/graph/01_bfs.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1828,6 +2512,7 @@
       "category": "Graphs",
       "subcategory": "Single-source shortest paths",
       "url": "https://cp-algorithms.com/graph/desopo_pape.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1844,10 +2529,12 @@
       "category": "Graphs",
       "subcategory": "All-pairs shortest paths",
       "url": "https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "dynamic_programming/intro-to-dp"
+        "dynamic_programming/intro-to-dp",
+        "foundations/graph-representation"
       ],
       "complexity": "O(V^3)",
       "invariant": "Phase k transitions dp[i][j] = min(dp[i][j], dp[i][k] + dp[k][j]), considering intermediate vertices {1..k}.",
@@ -1859,6 +2546,7 @@
       "category": "Graphs",
       "subcategory": "All-pairs shortest paths",
       "url": "https://cp-algorithms.com/graph/fixed_length_paths.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1875,6 +2563,7 @@
       "category": "Graphs",
       "subcategory": "Spanning trees",
       "url": "https://cp-algorithms.com/graph/mst_prim.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [
@@ -1890,10 +2579,12 @@
       "category": "Graphs",
       "subcategory": "Spanning trees",
       "url": "https://cp-algorithms.com/graph/mst_kruskal.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
-        "graph/search-for-connected-components"
+        "graph/search-for-connected-components",
+        "foundations/greedy-sorting"
       ],
       "complexity": "O(E log E)",
       "invariant": "Scanning edges in non-decreasing weight order and adding any edge joining two distinct components builds an MST.",
@@ -1905,6 +2596,7 @@
       "category": "Graphs",
       "subcategory": "Spanning trees",
       "url": "https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -1921,6 +2613,7 @@
       "category": "Graphs",
       "subcategory": "Spanning trees",
       "url": "https://cp-algorithms.com/graph/second_best_mst.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1937,6 +2630,7 @@
       "category": "Graphs",
       "subcategory": "Spanning trees",
       "url": "https://cp-algorithms.com/graph/kirchhoff-theorem.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -1953,11 +2647,13 @@
       "category": "Graphs",
       "subcategory": "Spanning trees",
       "url": "https://cp-algorithms.com/graph/pruefer_code.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
         "combinatorics/binomial-coefficients",
-        "graph/depth-first-search"
+        "graph/depth-first-search",
+        "foundations/trees-basics"
       ],
       "complexity": "O(V)",
       "invariant": "Repeatedly removing the smallest leaf and recording its neighbor bijects labeled trees on n vertices with sequences in [1..n]^(n-2).",
@@ -1969,6 +2665,7 @@
       "category": "Graphs",
       "subcategory": "Cycles",
       "url": "https://cp-algorithms.com/graph/finding-cycle.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -1984,6 +2681,7 @@
       "category": "Graphs",
       "subcategory": "Cycles",
       "url": "https://cp-algorithms.com/graph/finding-negative-cycle-in-graph.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -1999,6 +2697,7 @@
       "category": "Graphs",
       "subcategory": "Cycles",
       "url": "https://cp-algorithms.com/graph/euler_path.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -2015,11 +2714,13 @@
       "category": "Graphs",
       "subcategory": "Lowest common ancestor",
       "url": "https://cp-algorithms.com/graph/lca.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
         "graph/depth-first-search",
-        "data_structures/sparse-table"
+        "data_structures/sparse-table",
+        "foundations/trees-basics"
       ],
       "complexity": "O(n log n) build, O(1) query",
       "invariant": "Euler tour records depth[v] at every visit; LCA(u, v) is the minimum-depth vertex in the Euler subarray [first[u], first[v]].",
@@ -2031,6 +2732,7 @@
       "category": "Graphs",
       "subcategory": "Lowest common ancestor",
       "url": "https://cp-algorithms.com/graph/lca_binary_lifting.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -2047,6 +2749,7 @@
       "category": "Graphs",
       "subcategory": "Lowest common ancestor",
       "url": "https://cp-algorithms.com/graph/lca_farachcoltonbender.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2064,6 +2767,7 @@
       "category": "Graphs",
       "subcategory": "Lowest common ancestor",
       "url": "https://cp-algorithms.com/graph/rmq_linear.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2080,11 +2784,13 @@
       "category": "Graphs",
       "subcategory": "Lowest common ancestor",
       "url": "https://cp-algorithms.com/graph/lca_tarjan.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
         "graph/depth-first-search",
-        "data_structures/disjoint_set_union"
+        "data_structures/disjoint_set_union",
+        "foundations/trees-basics"
       ],
       "complexity": "O((V + Q) alpha(V))",
       "invariant": "During DFS, completed subtrees merge into their parent via DSU with ancestor[rep] = u; offline query (u, v) resolves when v finishes.",
@@ -2096,6 +2802,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/edmonds_karp.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -2111,6 +2818,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/push-relabel.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -2126,6 +2834,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/push-relabel-faster.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2141,6 +2850,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/dinic.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
       "deps": [
@@ -2157,6 +2867,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/mpm.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2172,6 +2883,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/flow_with_demands.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2187,6 +2899,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/min_cost_flow.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2204,6 +2917,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/Assignment-problem-min-flow.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2219,6 +2933,7 @@
       "category": "Graphs",
       "subcategory": "Flows and related problems",
       "url": "https://cp-algorithms.com/graph/stoer_wagner_mincut.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2235,6 +2950,7 @@
       "category": "Graphs",
       "subcategory": "Matchings and related problems",
       "url": "https://cp-algorithms.com/graph/bipartite-check.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -2250,6 +2966,7 @@
       "category": "Graphs",
       "subcategory": "Matchings and related problems",
       "url": "https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -2266,6 +2983,7 @@
       "category": "Graphs",
       "subcategory": "Matchings and related problems",
       "url": "https://cp-algorithms.com/graph/hungarian-algorithm.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2281,6 +2999,7 @@
       "category": "Graphs",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/graph/topological-sort.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -2296,6 +3015,7 @@
       "category": "Graphs",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/graph/edge_vertex_connectivity.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
       "deps": [
@@ -2311,6 +3031,7 @@
       "category": "Graphs",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/graph/tree_painting.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
@@ -2327,6 +3048,7 @@
       "category": "Graphs",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/graph/2SAT.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -2342,6 +3064,7 @@
       "category": "Graphs",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/graph/hld.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
       "deps": [
@@ -2358,10 +3081,12 @@
       "category": "Graphs",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/graph/centroid_decomposition.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
       "deps": [
-        "graph/depth-first-search"
+        "graph/depth-first-search",
+        "foundations/trees-basics"
       ],
       "complexity": "O(n log n)",
       "invariant": "Removing a centroid (max subtree <= n/2) halves component size per level, bounding centroid tree depth to O(log n).",
@@ -2373,6 +3098,7 @@
       "category": "Miscellaneous",
       "subcategory": "Sequences",
       "url": "https://cp-algorithms.com/sequences/rmq.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -2389,9 +3115,12 @@
       "category": "Miscellaneous",
       "subcategory": "Sequences",
       "url": "https://cp-algorithms.com/others/maximum_average_segment.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/prefix-sums"
+      ],
       "complexity": "O(n)",
       "invariant": "Kadane's algorithm tracks the minimum prefix sum seen so far: max_{l <= r} (pref[r] - pref[l-1]).",
       "cppNotes": "Initialize ans = a[0] (not 0) if non-empty subarray is required on all-negative arrays."
@@ -2402,9 +3131,13 @@
       "category": "Miscellaneous",
       "subcategory": "Sequences",
       "url": "https://cp-algorithms.com/sequences/k-th.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/quicksort",
+        "foundations/merge-sort"
+      ],
       "complexity": "O(n) expected",
       "invariant": "Quickselect partitions around a pivot and recurses into only the one side containing index k.",
       "cppNotes": "In C++, simply call std::nth_element(a.begin(), a.begin() + k, a.end()) which uses Introselect (guaranteed O(n) worst-case)."
@@ -2415,9 +3148,14 @@
       "category": "Miscellaneous",
       "subcategory": "Sequences",
       "url": "https://cp-algorithms.com/sequences/mex.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
-      "deps": [],
+      "deps": [
+        "foundations/arrays-vectors",
+        "foundations/hashmaps",
+        "foundations/counting-sort"
+      ],
       "complexity": "O(n)",
       "invariant": "For an array of length n, MEX <= n always holds, allowing frequency arrays or segment-tree binary search over [0..n].",
       "cppNotes": "For offline range MEX queries, sweep r and store last_pos[v] in a Segment Tree supporting min_last_pos < l."
@@ -2428,6 +3166,7 @@
       "category": "Miscellaneous",
       "subcategory": "Game Theory",
       "url": "https://cp-algorithms.com/game_theory/games_on_graphs.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
       "deps": [
@@ -2444,6 +3183,7 @@
       "category": "Miscellaneous",
       "subcategory": "Game Theory",
       "url": "https://cp-algorithms.com/game_theory/sprague-grundy-nim.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
       "deps": [
@@ -2461,9 +3201,13 @@
       "category": "Miscellaneous",
       "subcategory": "Schedules",
       "url": "https://cp-algorithms.com/schedules/schedule_one_machine.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/greedy-sorting",
+        "foundations/custom-comp-coord-comp"
+      ],
       "complexity": "O(n log n)",
       "invariant": "Exchange argument proves greedy sorting by pairwise swap condition minimizes total completion/penalty cost.",
       "cppNotes": "Example: minimize sum w_i * C_i by sorting descending by w_i / t_i (Smith's rule); cross-multiply to avoid floats."
@@ -2474,9 +3218,12 @@
       "category": "Miscellaneous",
       "subcategory": "Schedules",
       "url": "https://cp-algorithms.com/schedules/schedule_two_machines.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/greedy-sorting"
+      ],
       "complexity": "O(n log n)",
       "invariant": "Johnson's rule minimizes 2-machine flow-shop makespan by ordering a_i <= b_i ascending by a_i before a_i > b_i descending by b_i.",
       "cppNotes": "Equivalently sort by min(a_i, b_i) and place job at front if a_i <= b_i else at back."
@@ -2487,11 +3234,13 @@
       "category": "Miscellaneous",
       "subcategory": "Schedules",
       "url": "https://cp-algorithms.com/schedules/schedule-with-completion-duration.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
       "deps": [
         "schedules/schedule_one_machine",
-        "data_structures/randomized_heap"
+        "data_structures/randomized_heap",
+        "foundations/priority-queues"
       ],
       "complexity": "O(n log n)",
       "invariant": "Sort jobs by deadline d_i; greedily include each job and if total time exceeds d_i, drop the longest job in a max-heap.",
@@ -2503,9 +3252,13 @@
       "category": "Miscellaneous",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/others/tortoise_and_hare.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/two-pointers",
+        "foundations/linked-lists"
+      ],
       "complexity": "O(mu + lambda), O(1) space",
       "invariant": "Slow (+1) and fast (+2) pointers meet inside the cycle at a multiple of cycle length lambda; resetting slow finds cycle start mu.",
       "cppNotes": "Great when state space is too huge for a hash set (e.g., Pollard's rho or functional graph periodicity)."
@@ -2516,9 +3269,13 @@
       "category": "Miscellaneous",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/others/josephus_problem.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/recursion-backtracking",
+        "foundations/simulation"
+      ],
       "complexity": "O(n) or O(k log n)",
       "invariant": "Removing the k-th person shifts remaining indices cyclically: J(n, k) = (J(n-1, k) + k) % n with J(1, k) = 0.",
       "cppNotes": "When n is up to 10^18 and k is small, skip full rounds of floor(n / k) deletions per recursion step in O(k log n)."
@@ -2529,9 +3286,12 @@
       "category": "Miscellaneous",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/others/15-puzzle.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
-      "deps": [],
+      "deps": [
+        "foundations/bubble-sort"
+      ],
       "complexity": "O(1) / O(n^2)",
       "invariant": "Inversion parity plus blank-row parity (from bottom) is invariant under every legal tile slide.",
       "cppNotes": "Only half of all 16! configurations are reachable from the solved state; generalize similarly for any N x N grid."
@@ -2542,6 +3302,7 @@
       "category": "Miscellaneous",
       "subcategory": "Miscellaneous",
       "url": "https://cp-algorithms.com/others/stern_brocot_tree_farey_sequences.html",
+      "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
       "deps": [

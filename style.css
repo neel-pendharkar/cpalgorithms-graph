@@ -415,6 +415,41 @@ html, body {
   white-space: nowrap;
 }
 
+.foundations-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  background: rgba(96, 165, 250, 0.08);
+  color: #60a5fa;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.foundations-toggle:hover {
+  background: rgba(96, 165, 250, 0.16);
+  border-color: #60a5fa;
+}
+
+.foundations-toggle.active {
+  background: rgba(96, 165, 250, 0.22);
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+
+[data-theme="light"] .foundations-toggle.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
 .core-toggle {
   display: inline-flex;
   align-items: center;
@@ -608,6 +643,10 @@ html, body {
 
 .node-card.is-core {
   border-color: rgba(251, 191, 36, 0.28);
+}
+
+.node-card.is-foundation {
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.07), transparent 55%), var(--bg-card);
 }
 
 .core-star {

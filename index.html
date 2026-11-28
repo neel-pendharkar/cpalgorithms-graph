@@ -66,8 +66,11 @@
         <div id="category-chips" class="chip-strip" role="group" aria-label="Filter by category"></div>
 
         <div class="filter-right">
-          <button id="core-only-btn" class="core-toggle" type="button" title="Show only the 74 essential Core CP concepts">
-            ★ Core Only <span id="core-btn-count">(74)</span>
+          <button id="foundations-btn" class="foundations-toggle active" type="button" title="Toggle Layer -1 Pre-CP Foundations (STL, Sorts, Prefix Sums)">
+            L-1 Foundations <span id="foundations-btn-count">(31)</span>
+          </button>
+          <button id="core-only-btn" class="core-toggle" type="button" title="Show only essential Core CP concepts">
+            ★ Core Only <span id="core-btn-count">(101)</span>
           </button>
           <div class="status-pills" role="group" aria-label="Filter by progress">
             <button class="pill active" data-status="all" type="button">All</button>
@@ -114,6 +117,7 @@
             <button class="hud-btn" data-jump-layer="2" type="button" title="Jump to Layer 2 (Structural Engines)">L2</button>
             <button class="hud-btn" data-jump-layer="1" type="button" title="Jump to Layer 1 (Core Patterns)">L1</button>
             <button class="hud-btn" data-jump-layer="0" type="button" title="Jump to Layer 0 (Foundational Primitives)">L0</button>
+            <button class="hud-btn" data-jump-layer="-1" type="button" title="Jump to Layer -1 (Pre-CP Foundations)">L-1</button>
           </div>
           <div class="hud-sep"></div>
           <div class="hud-group" aria-label="Zoom controls">
@@ -127,7 +131,7 @@
         <!-- Empty filter state -->
         <div id="empty-state" class="empty-state hidden">
           <p>No algorithms match the current filter.</p>
-          <button id="empty-reset-btn" class="btn btn-primary" type="button">Show All 163 Articles</button>
+          <button id="empty-reset-btn" class="btn btn-primary" type="button">Show All Topics</button>
         </div>
 
         <!-- Error state (e.g. if opened over file:// without HTTP server) -->

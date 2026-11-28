@@ -33,6 +33,7 @@
     selectedId: null,
     hoveredId: null,
     focusSubgraph: false,
+    showFoundations: true,
     coreOnly: false,
     activeCategory: "all",
     activeStatus: "all", // all | ready | unread | read | typed
@@ -66,6 +67,8 @@
     countTyped: document.getElementById("count-typed"),
     countRead: document.getElementById("count-read"),
     countCoreDone: document.getElementById("count-core-done"),
+    foundationsBtn: document.getElementById("foundations-btn"),
+    foundationsBtnCount: document.getElementById("foundations-btn-count"),
     coreOnlyBtn: document.getElementById("core-only-btn"),
     coreBtnCount: document.getElementById("core-btn-count"),
     barTyped: document.getElementById("bar-typed"),
@@ -169,6 +172,8 @@
     if (getStatus(id) !== "unread") return false;
     const deps = state.directPrereqs.get(id) || [];
     return deps.every((d) => {
+      const depNode = state.byId.get(d);
+      if (!state.showFoundations && depNode && depNode.layer === -1) return true;
       const st = getStatus(d);
       return st === "read" || st === "typed";
     });
@@ -236,12 +241,18 @@
     if (state.focusSubgraph && state.selectedId && state.byId.has(state.selectedId)) {
       const info = getChainInfo(state.selectedId);
       const set = new Set([state.selectedId, ...info.transPrereqs, ...info.transUnlocks]);
+      if (!state.showFoundations) {
+        for (const id of [...set]) {
+          if (id !== state.selectedId && state.byId.get(id)?.layer === -1) set.delete(id);
+        }
+      }
       return set;
     }
 
     const q = state.searchQuery.trim().toLowerCase();
     const set = new Set();
     for (const a of state.articles) {
+      if (!state.showFoundations && a.layer === -1) continue;
       if (state.coreOnly && !a.core) continue;
       if (state.activeCategory !== "all" && a.category !== state.activeCategory) continue;
       const st = getStatus(a.id);
@@ -285,7 +296,7 @@
     const layerRows = new Map(); // layer -> array of rows (each row is array of article ids)
     let widestRowLen = 1;
 
-    for (const layerId of [3, 2, 1, 0]) {
+    for (const layerId of [3, 2, 1, 0, -1]) {
       const nodesInLayer = state.articles.filter(
         (a) => a.layer === layerId && visibleIds.has(a.id)
       );
@@ -341,8 +352,8 @@
     const worldWidth = Math.max(contentW + padX * 2, viewportWorldW);
     let cursorY = WORLD_PAD_Y;
 
-    // Place layers top-to-bottom: 3, 2, 1, 0
-    const activeLayers = [3, 2, 1, 0].filter((l) => (layerRows.get(l) || []).length > 0);
+    // Place layers top-to-bottom: 3, 2, 1, 0, -1
+    const activeLayers = [3, 2, 1, 0, -1].filter((l) => (layerRows.get(l) || []).length > 0);
     activeLayers.forEach((layerId, idx) => {
       const rows = layerRows.get(layerId);
       const bandTop = cursorY;
@@ -401,6 +412,9 @@
       chip.innerHTML = `<span class="cat-dot" style="background:${cat.color}"></span>${cat.short} <span style="opacity:.65">${count}</span>`;
       chip.addEventListener("click", () => {
         state.activeCategory = state.activeCategory === cat.name ? "all" : cat.name;
+        if (state.activeCategory === "Foundations" && !state.showFoundations) {
+          state.showFoundations = true;
+        }
         updateFilterUI();
         applyFiltersAndLayout(true);
       });
@@ -430,7 +444,10 @@
       const unlockLen = (state.directUnlocks.get(a.id) || []).length;
 
       const card = document.createElement("article");
-      card.className = a.core ? "node-card is-core" : "node-card";
+      const cls = ["node-card"];
+      if (a.core) cls.push("is-core");
+      if (a.layer === -1) cls.push("is-foundation");
+      card.className = cls.join(" ");
       card.dataset.id = a.id;
       card.style.setProperty("--cat-color", catInfo.color);
       card.setAttribute("tabindex", "0");
@@ -438,13 +455,14 @@
       card.setAttribute("aria-label", `${a.title} (${a.category}, Layer ${a.layer}${a.core ? ", Core" : ""})`);
 
       const starBadge = a.core ? `<span class="core-star" title="Core CP syllabus topic">★</span>` : "";
+      const srcLabel = a.sourceLabel || "cp-algorithms.com";
 
       card.innerHTML = `
         <div class="card-top">
           <span class="card-cat">${starBadge}${escapeHtml(catInfo.short)}</span>
           <div class="card-actions">
             <span class="card-status-pill unread">Unread</span>
-            <a class="ext-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(a.title)} on cp-algorithms.com" aria-label="Open article on cp-algorithms.com">↗</a>
+            <a class="ext-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(a.title)} on ${escapeHtml(srcLabel)}" aria-label="Open article on ${escapeHtml(srcLabel)}">↗</a>
           </div>
         </div>
         <div class="card-title" title="${escapeHtml(a.title)}">${escapeHtml(a.title)}</div>
@@ -580,7 +598,10 @@
     let read = 0;
     let coreTotal = 0;
     let coreDone = 0;
+    let foundationsTotal = 0;
     for (const a of state.articles) {
+      if (a.layer === -1) foundationsTotal++;
+      if (!state.showFoundations && a.layer === -1) continue;
       const st = getStatus(a.id);
       if (st === "typed") typed++;
       else if (st === "read") read++;
@@ -589,11 +610,15 @@
         if (st === "read" || st === "typed") coreDone++;
       }
     }
-    const total = state.articles.length || 1;
+    const scopedTotal = state.showFoundations
+      ? state.articles.length
+      : state.articles.filter((a) => a.layer >= 0).length;
+    const total = scopedTotal || 1;
     dom.countTyped.textContent = typed;
     dom.countRead.textContent = read;
     dom.countCoreDone.textContent = `${coreDone}/${coreTotal}`;
     dom.coreBtnCount.textContent = `(${coreTotal})`;
+    dom.foundationsBtnCount.textContent = `(${foundationsTotal})`;
     dom.barTyped.style.width = `${(typed / total) * 100}%`;
     dom.barRead.style.width = `${(read / total) * 100}%`;
   }
@@ -605,9 +630,11 @@
     dom.statusPills.forEach((pill) => {
       pill.classList.toggle("active", pill.dataset.status === state.activeStatus);
     });
+    dom.foundationsBtn.classList.toggle("active", state.showFoundations);
     dom.coreOnlyBtn.classList.toggle("active", state.coreOnly);
     dom.clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
     const hasFilter =
+      !state.showFoundations ||
       state.coreOnly ||
       state.activeCategory !== "all" ||
       state.activeStatus !== "all" ||
@@ -896,6 +923,7 @@
     dom.insTitle.textContent = a.title;
     dom.insSubcat.textContent = a.subcategory;
     dom.insExtLink.href = a.url;
+    dom.insExtLink.textContent = `Open on ${a.sourceLabel || "cp-algorithms"} ↗`;
 
     dom.insFocusBtn.classList.toggle("active", state.focusSubgraph);
     dom.insFocusBtn.textContent = state.focusSubgraph ? "Exit Focus" : "Focus Subgraph";
@@ -1015,12 +1043,15 @@
   }
 
   function resetAllFilters(relayout = true) {
+    state.showFoundations = true;
     state.coreOnly = false;
     state.activeCategory = "all";
     state.activeStatus = "all";
     state.searchQuery = "";
     state.focusSubgraph = false;
     dom.searchInput.value = "";
+    updateProgressSummary();
+    updateAllCardStates();
     if (relayout) applyFiltersAndLayout(false);
   }
 
@@ -1184,6 +1215,18 @@
       dom.searchInput.focus();
     });
 
+    // Layer -1 Foundations toggle
+    dom.foundationsBtn.addEventListener("click", () => {
+      state.showFoundations = !state.showFoundations;
+      if (!state.showFoundations && state.activeCategory === "Foundations") {
+        state.activeCategory = "all";
+      }
+      updateProgressSummary();
+      updateAllCardStates();
+      updateFilterUI();
+      applyFiltersAndLayout(false);
+    });
+
     // Core syllabus toggle
     dom.coreOnlyBtn.addEventListener("click", () => {
       state.coreOnly = !state.coreOnly;
@@ -1337,9 +1380,9 @@
       applyFiltersAndLayout(false);
       resizeCanvas();
 
-      // Start centered at Layer 0 (Foundational Primitives) at the bottom of the graph
+      // Start centered at Layer -1 (or Layer 0) at the bottom of the graph
       requestAnimationFrame(() => {
-        scrollToLayer(0, false);
+        scrollToLayer(-1, false);
         drawCanvas();
       });
     } catch (err) {
