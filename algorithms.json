@@ -102,6 +102,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 35,
       "deps": [],
       "complexity": "O(1) per token",
       "invariant": "Untying C++ streams from C stdio and flushing only at exit cuts I/O overhead on 10^5+ inputs.",
@@ -116,6 +117,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 10,
       "deps": [],
       "complexity": "O(1)",
       "invariant": "Signed 32-bit int overflows above ~2.14e9; products or prefix sums of 10^9 values require 64-bit long long.",
@@ -130,6 +132,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/data-types"
       ],
@@ -146,6 +149,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "foundations/data-types"
       ],
@@ -162,6 +166,7 @@
       "sourceLabel": "cppreference",
       "layer": -1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -178,6 +183,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -194,6 +200,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 10,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -210,6 +217,7 @@
       "sourceLabel": "cppreference",
       "layer": -1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -226,6 +234,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 10,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -242,6 +251,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -258,6 +268,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "foundations/binary-search-tree"
       ],
@@ -274,6 +285,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -290,6 +302,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -306,6 +319,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -322,6 +336,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -338,6 +353,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/recursion-backtracking"
       ],
@@ -354,6 +370,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/recursion-backtracking"
       ],
@@ -370,6 +387,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "foundations/priority-queues"
       ],
@@ -386,6 +404,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/prefix-sums"
       ],
@@ -402,6 +421,7 @@
       "sourceLabel": "Wikipedia",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/counting-sort"
       ],
@@ -418,6 +438,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/insertion-sort",
         "foundations/quicksort"
@@ -435,6 +456,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 45,
       "deps": [
         "foundations/library-sorting"
       ],
@@ -451,6 +473,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -467,6 +490,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "foundations/prefix-sums"
       ],
@@ -483,6 +507,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -499,6 +524,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "foundations/two-pointers",
         "foundations/queues-deques"
@@ -516,6 +542,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 45,
       "deps": [
         "foundations/time-complexity"
       ],
@@ -532,6 +559,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -548,6 +576,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/library-sorting"
       ],
@@ -564,6 +593,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -580,6 +610,7 @@
       "sourceLabel": "USACO Guide",
       "layer": -1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/graph-representation",
         "foundations/recursion-backtracking"
@@ -597,6 +628,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "foundations/data-types",
         "foundations/time-complexity"
@@ -614,6 +646,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/recursion-backtracking"
       ],
@@ -630,6 +663,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "algebra/euclid-algorithm"
       ],
@@ -646,6 +680,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "algebra/extended-euclid-algorithm"
       ],
@@ -662,6 +697,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "algebra/binary-exp"
       ],
@@ -678,6 +714,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "foundations/arrays-vectors",
         "foundations/time-complexity"
@@ -695,6 +732,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "algebra/sieve-of-eratosthenes"
       ],
@@ -711,6 +749,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "algebra/binary-exp",
         "algebra/sieve-of-eratosthenes"
@@ -728,6 +767,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 50,
       "deps": [
         "algebra/primality_tests",
         "algebra/euclid-algorithm",
@@ -746,6 +786,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "algebra/sieve-of-eratosthenes",
         "algebra/euclid-algorithm"
@@ -763,6 +804,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "algebra/sieve-of-eratosthenes"
       ],
@@ -779,6 +821,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "algebra/binary-exp",
         "algebra/extended-euclid-algorithm"
@@ -796,6 +839,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "algebra/extended-euclid-algorithm",
         "algebra/module-inverse"
@@ -813,6 +857,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "algebra/linear_congruence_equation",
         "algebra/module-inverse"
@@ -830,6 +875,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "algebra/chinese-remainder-theorem",
         "algebra/big-integer"
@@ -847,6 +893,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "algebra/binary-exp",
         "algebra/module-inverse"
@@ -864,6 +911,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "algebra/binary-exp",
         "algebra/euclid-algorithm",
@@ -883,6 +931,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "algebra/phi-function",
         "algebra/binary-exp",
@@ -901,6 +950,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "algebra/primitive-root",
         "algebra/discrete-log"
@@ -918,6 +968,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "algebra/binary-exp",
         "algebra/extended-euclid-algorithm"
@@ -935,6 +986,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 10,
       "deps": [],
       "complexity": "O(log_3 n)",
       "invariant": "Every integer has a unique base-3 representation using digits {-1, 0, +1} by carrying 2 -> -1 + 1*3.",
@@ -949,6 +1001,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "algebra/bit-manipulation"
       ],
@@ -965,6 +1018,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "foundations/data-types"
       ],
@@ -981,6 +1035,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "algebra/bit-manipulation"
       ],
@@ -997,6 +1052,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "foundations/arrays-vectors",
         "foundations/data-types"
@@ -1014,6 +1070,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
+      "estMinutes": 75,
       "deps": [
         "algebra/binary-exp",
         "algebra/bit-manipulation",
@@ -1032,6 +1089,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 60,
       "deps": [
         "algebra/fft",
         "algebra/module-inverse"
@@ -1049,6 +1107,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 100,
       "deps": [
         "algebra/euclid-algorithm"
       ],
@@ -1065,6 +1124,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "algebra/primality_tests",
         "algebra/factorization",
@@ -1083,6 +1143,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/stacks",
         "foundations/queues-deques",
@@ -1101,6 +1162,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "algebra/bit-manipulation",
         "foundations/arrays-vectors"
@@ -1118,6 +1180,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 55,
       "deps": [
         "foundations/arrays-vectors"
       ],
@@ -1134,6 +1197,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 45,
       "deps": [
         "algebra/bit-manipulation",
         "foundations/prefix-sums"
@@ -1151,6 +1215,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "foundations/arrays-vectors",
         "foundations/prefix-sums"
@@ -1168,6 +1233,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 125,
       "deps": [
         "num_methods/binary_search",
         "foundations/arrays-vectors"
@@ -1185,6 +1251,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 55,
       "deps": [
         "data_structures/randomized_heap",
         "foundations/binary-search-tree"
@@ -1202,6 +1269,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "data_structures/sqrt_decomposition",
         "algebra/bit-manipulation"
@@ -1219,6 +1287,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "foundations/priority-queues"
       ],
@@ -1235,6 +1304,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "data_structures/segment_tree",
         "data_structures/disjoint_set_union"
@@ -1252,6 +1322,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/recursion-backtracking",
         "foundations/time-complexity"
@@ -1269,6 +1340,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "dynamic_programming/intro-to-dp"
       ],
@@ -1285,6 +1357,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 40,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "num_methods/binary_search",
@@ -1303,6 +1376,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "num_methods/binary_search"
@@ -1320,6 +1394,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "dynamic_programming/divide-and-conquer-dp"
       ],
@@ -1336,6 +1411,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "algebra/bit-manipulation"
@@ -1353,6 +1429,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "data_structures/stack_queue_modification"
@@ -1370,6 +1447,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "foundations/strings-basics",
         "foundations/hashmaps"
@@ -1387,6 +1465,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "string/string-hashing",
         "foundations/sliding-window"
@@ -1404,6 +1483,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 45,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "foundations/strings-basics"
@@ -1421,6 +1501,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "foundations/strings-basics"
@@ -1438,6 +1519,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 50,
       "deps": [
         "algebra/bit-manipulation",
         "data_structures/sparse-table",
@@ -1456,6 +1538,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 45,
       "deps": [
         "string/prefix-function",
         "graph/breadth-first-search"
@@ -1473,6 +1556,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "string/suffix-array"
       ],
@@ -1489,6 +1573,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 90,
       "deps": [
         "string/prefix-function",
         "graph/depth-first-search"
@@ -1506,6 +1591,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "string/z-function"
       ],
@@ -1522,6 +1608,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "foundations/strings-basics",
         "foundations/stacks"
@@ -1539,6 +1626,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "string/z-function"
       ],
@@ -1555,6 +1643,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "string/z-function"
       ],
@@ -1571,6 +1660,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "algebra/module-inverse"
       ],
@@ -1587,6 +1677,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "linear_algebra/linear-system-gauss"
       ],
@@ -1603,6 +1694,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "linear_algebra/determinant-gauss",
         "algebra/big-integer"
@@ -1620,6 +1712,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "linear_algebra/linear-system-gauss"
       ],
@@ -1636,6 +1729,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "algebra/sieve-of-eratosthenes"
       ],
@@ -1652,6 +1746,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "foundations/data-types"
       ],
@@ -1668,6 +1763,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "combinatorics/binomial-coefficients",
         "dynamic_programming/intro-to-dp"
@@ -1685,6 +1781,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 50,
       "deps": [],
       "complexity": "O(2^k)",
       "invariant": "|U A_i| alternates + and - over subset intersections, canceling overcounts exactly once per element.",
@@ -1699,6 +1796,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "combinatorics/binomial-coefficients",
         "algebra/phi-function",
@@ -1717,6 +1815,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "combinatorics/binomial-coefficients"
       ],
@@ -1733,6 +1832,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "combinatorics/binomial-coefficients",
         "algebra/gray-code",
@@ -1751,6 +1851,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "combinatorics/binomial-coefficients"
@@ -1768,6 +1869,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "combinatorics/catalan-numbers",
         "combinatorics/binomial-coefficients"
@@ -1785,6 +1887,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "combinatorics/binomial-coefficients",
         "dynamic_programming/intro-to-dp"
@@ -1802,6 +1905,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "foundations/library-sorting",
         "foundations/time-complexity"
@@ -1819,6 +1923,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "num_methods/binary_search"
       ],
@@ -1835,6 +1940,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "num_methods/binary_search"
       ],
@@ -1851,6 +1957,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 25,
       "deps": [],
       "complexity": "Heuristic",
       "invariant": "Accept worse neighbor states with probability exp(-dE / T) while cooling T so search escapes local optima early and settles late.",
@@ -1865,6 +1972,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "num_methods/binary_search"
       ],
@@ -1881,6 +1989,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "foundations/data-types"
       ],
@@ -1897,6 +2006,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "geometry/basic-geometry",
         "algebra/euclid-algorithm"
@@ -1914,6 +2024,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "geometry/segment-to-line"
       ],
@@ -1930,6 +2041,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "geometry/basic-geometry"
       ],
@@ -1946,6 +2058,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "geometry/lines-intersection",
         "geometry/check-segments-intersection"
@@ -1963,6 +2076,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "geometry/segment-to-line"
       ],
@@ -1979,6 +2093,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "geometry/circle-line-intersection"
       ],
@@ -1995,6 +2110,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "geometry/circle-line-intersection"
       ],
@@ -2011,6 +2127,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "geometry/basic-geometry",
         "foundations/custom-comp-coord-comp"
@@ -2028,6 +2145,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "geometry/basic-geometry"
       ],
@@ -2044,6 +2162,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "geometry/oriented-triangle-area"
       ],
@@ -2060,6 +2179,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "geometry/oriented-triangle-area",
         "num_methods/binary_search"
@@ -2077,6 +2197,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "geometry/oriented-triangle-area"
       ],
@@ -2093,6 +2214,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "geometry/area-of-simple-polygon",
         "algebra/euclid-algorithm"
@@ -2110,6 +2232,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "algebra/continued-fractions",
         "geometry/segment-to-line"
@@ -2127,6 +2250,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "geometry/oriented-triangle-area",
         "foundations/custom-comp-coord-comp"
@@ -2144,6 +2268,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "geometry/convex-hull",
         "data_structures/segment_tree",
@@ -2162,6 +2287,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "geometry/check-segments-intersection",
         "foundations/sets-maps"
@@ -2179,6 +2305,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 55,
       "deps": [
         "geometry/oriented-triangle-area",
         "graph/depth-first-search"
@@ -2196,6 +2323,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 50,
       "deps": [
         "geometry/planar",
         "geometry/segment-to-line"
@@ -2213,6 +2341,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 55,
       "deps": [
         "geometry/basic-geometry",
         "dynamic_programming/intro-to-dp",
@@ -2231,6 +2360,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 50,
       "deps": [
         "geometry/convex-hull",
         "geometry/circle-line-intersection"
@@ -2248,6 +2378,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 45,
       "deps": [
         "geometry/intersecting_segments",
         "geometry/planar"
@@ -2265,6 +2396,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 60,
       "deps": [
         "geometry/lines-intersection",
         "geometry/convex-hull"
@@ -2282,6 +2414,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 25,
       "deps": [],
       "complexity": "O(n)",
       "invariant": "Rotating coordinates by 45 degrees (x+y, x-y) transforms Manhattan L1 balls into axis-aligned Chebyshev L_inf squares.",
@@ -2296,6 +2429,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "geometry/circle-line-intersection",
         "geometry/basic-geometry"
@@ -2313,6 +2447,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/graph-representation",
         "foundations/queues-deques"
@@ -2330,6 +2465,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/graph-representation",
         "foundations/recursion-backtracking"
@@ -2347,6 +2483,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "graph/depth-first-search",
         "graph/breadth-first-search"
@@ -2364,6 +2501,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "graph/depth-first-search"
       ],
@@ -2380,6 +2518,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 50,
       "deps": [
         "graph/bridge-searching",
         "data_structures/disjoint_set_union",
@@ -2398,6 +2537,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "graph/depth-first-search"
       ],
@@ -2414,6 +2554,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 60,
       "deps": [
         "graph/depth-first-search",
         "graph/topological-sort"
@@ -2431,6 +2572,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "graph/bridge-searching",
         "graph/strongly-connected-components"
@@ -2448,6 +2590,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "graph/breadth-first-search"
       ],
@@ -2464,6 +2607,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "graph/dijkstra",
         "foundations/priority-queues"
@@ -2481,6 +2625,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 40,
       "deps": [
         "graph/breadth-first-search",
         "dynamic_programming/intro-to-dp"
@@ -2498,6 +2643,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "graph/breadth-first-search",
         "data_structures/stack_queue_modification"
@@ -2515,6 +2661,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "graph/bellman_ford",
         "graph/01_bfs"
@@ -2532,6 +2679,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "dynamic_programming/intro-to-dp",
         "foundations/graph-representation"
@@ -2549,6 +2697,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "algebra/binary-exp",
         "graph/all-pair-shortest-path-floyd-warshall"
@@ -2566,6 +2715,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "graph/dijkstra"
       ],
@@ -2582,6 +2732,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "graph/search-for-connected-components",
         "foundations/greedy-sorting"
@@ -2599,6 +2750,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "graph/mst_kruskal",
         "data_structures/disjoint_set_union"
@@ -2616,6 +2768,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "graph/mst_kruskal_with_dsu",
         "graph/lca_binary_lifting"
@@ -2633,6 +2786,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "linear_algebra/determinant-gauss",
         "graph/search-for-connected-components"
@@ -2650,6 +2804,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 45,
       "deps": [
         "combinatorics/binomial-coefficients",
         "graph/depth-first-search",
@@ -2668,6 +2823,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "graph/depth-first-search"
       ],
@@ -2684,6 +2840,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "graph/bellman_ford"
       ],
@@ -2700,6 +2857,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "graph/depth-first-search",
         "graph/search-for-connected-components"
@@ -2717,6 +2875,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 25,
       "deps": [
         "graph/depth-first-search",
         "data_structures/sparse-table",
@@ -2735,6 +2894,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 50,
       "deps": [
         "graph/lca",
         "algebra/bit-manipulation"
@@ -2752,6 +2912,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "graph/lca",
         "data_structures/sparse-table",
@@ -2770,6 +2931,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "graph/lca_farachcoltonbender",
         "data_structures/stack_queue_modification"
@@ -2787,6 +2949,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 25,
       "deps": [
         "graph/depth-first-search",
         "data_structures/disjoint_set_union",
@@ -2805,6 +2968,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "graph/breadth-first-search"
       ],
@@ -2821,6 +2985,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "graph/breadth-first-search"
       ],
@@ -2837,6 +3002,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "graph/push-relabel"
       ],
@@ -2853,6 +3019,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
+      "estMinutes": 40,
       "deps": [
         "graph/edmonds_karp",
         "graph/depth-first-search"
@@ -2870,6 +3037,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "graph/dinic"
       ],
@@ -2886,6 +3054,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "graph/dinic"
       ],
@@ -2902,6 +3071,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "graph/edmonds_karp",
         "graph/bellman_ford",
@@ -2920,6 +3090,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "graph/min_cost_flow"
       ],
@@ -2936,6 +3107,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 40,
       "deps": [
         "graph/search-for-connected-components",
         "graph/mst_prim"
@@ -2953,6 +3125,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "graph/breadth-first-search"
       ],
@@ -2969,6 +3142,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 40,
       "deps": [
         "graph/bipartite-check",
         "graph/depth-first-search"
@@ -2986,6 +3160,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 60,
       "deps": [
         "graph/kuhn_maximum_bipartite_matching"
       ],
@@ -3002,6 +3177,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "graph/depth-first-search"
       ],
@@ -3018,6 +3194,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "graph/dinic"
       ],
@@ -3034,6 +3211,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 35,
       "deps": [
         "graph/lca",
         "data_structures/segment_tree"
@@ -3051,6 +3229,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "graph/strongly-connected-components"
       ],
@@ -3067,6 +3246,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
+      "estMinutes": 40,
       "deps": [
         "graph/lca_binary_lifting",
         "data_structures/segment_tree"
@@ -3084,6 +3264,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 3,
       "core": true,
+      "estMinutes": 40,
       "deps": [
         "graph/depth-first-search",
         "foundations/trees-basics"
@@ -3101,6 +3282,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "data_structures/sparse-table",
         "data_structures/segment_tree"
@@ -3118,6 +3300,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 20,
       "deps": [
         "foundations/prefix-sums"
       ],
@@ -3134,6 +3317,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 10,
       "deps": [
         "foundations/quicksort",
         "foundations/merge-sort"
@@ -3151,6 +3335,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": true,
+      "estMinutes": 15,
       "deps": [
         "foundations/arrays-vectors",
         "foundations/hashmaps",
@@ -3169,6 +3354,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": true,
+      "estMinutes": 30,
       "deps": [
         "graph/topological-sort",
         "graph/breadth-first-search"
@@ -3186,6 +3372,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": true,
+      "estMinutes": 35,
       "deps": [
         "game_theory/games_on_graphs",
         "sequences/mex",
@@ -3204,6 +3391,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 10,
       "deps": [
         "foundations/greedy-sorting",
         "foundations/custom-comp-coord-comp"
@@ -3221,6 +3409,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "foundations/greedy-sorting"
       ],
@@ -3237,6 +3426,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 2,
       "core": false,
+      "estMinutes": 20,
       "deps": [
         "schedules/schedule_one_machine",
         "data_structures/randomized_heap",
@@ -3255,6 +3445,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "foundations/two-pointers",
         "foundations/linked-lists"
@@ -3272,6 +3463,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 15,
       "deps": [
         "foundations/recursion-backtracking",
         "foundations/simulation"
@@ -3289,6 +3481,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 0,
       "core": false,
+      "estMinutes": 10,
       "deps": [
         "foundations/bubble-sort"
       ],
@@ -3305,6 +3498,7 @@
       "sourceLabel": "cp-algorithms",
       "layer": 1,
       "core": false,
+      "estMinutes": 30,
       "deps": [
         "algebra/euclid-algorithm",
         "algebra/continued-fractions"

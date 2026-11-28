@@ -67,6 +67,7 @@
     countTyped: document.getElementById("count-typed"),
     countRead: document.getElementById("count-read"),
     countCoreDone: document.getElementById("count-core-done"),
+    countHoursLeft: document.getElementById("count-hours-left"),
     foundationsBtn: document.getElementById("foundations-btn"),
     foundationsBtnCount: document.getElementById("foundations-btn-count"),
     coreOnlyBtn: document.getElementById("core-only-btn"),
@@ -95,6 +96,7 @@
     insCategory: document.getElementById("ins-category"),
     insLayer: document.getElementById("ins-layer"),
     insCoreBadge: document.getElementById("ins-core-badge"),
+    insTime: document.getElementById("ins-time"),
     insComplexity: document.getElementById("ins-complexity"),
     insTitle: document.getElementById("ins-title"),
     insSubcat: document.getElementById("ins-subcat"),
@@ -457,6 +459,7 @@
       const starBadge = a.core ? `<span class="core-star" title="Core CP syllabus topic">★</span>` : "";
       const srcLabel = a.sourceLabel || "cp-algorithms.com";
 
+      const mins = a.estMinutes || 20;
       card.innerHTML = `
         <div class="card-top">
           <span class="card-cat">${starBadge}${escapeHtml(catInfo.short)}</span>
@@ -467,7 +470,7 @@
         </div>
         <div class="card-title" title="${escapeHtml(a.title)}">${escapeHtml(a.title)}</div>
         <div class="card-meta">
-          <span>L${a.layer} · ${escapeHtml(a.complexity)}</span>
+          <span>L${a.layer} · ~${mins}m · ${escapeHtml(a.complexity)}</span>
           <span class="card-deg" title="Direct prerequisites → Direct unlocks">${prereqLen}→ · →${unlockLen}</span>
         </div>
       `;
@@ -593,18 +596,37 @@
     }
   }
 
+  function formatDuration(totalMins) {
+    const mins = Math.round(totalMins);
+    if (mins < 60) return `~${mins}m`;
+    if (mins < 600) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m === 0 ? `~${h}h` : `~${h}h ${m}m`;
+    }
+    return `~${(mins / 60).toFixed(1)}h`;
+  }
+
   function updateProgressSummary() {
     let typed = 0;
     let read = 0;
     let coreTotal = 0;
     let coreDone = 0;
     let foundationsTotal = 0;
+    let minsLeft = 0;
     for (const a of state.articles) {
       if (a.layer === -1) foundationsTotal++;
       if (!state.showFoundations && a.layer === -1) continue;
       const st = getStatus(a.id);
-      if (st === "typed") typed++;
-      else if (st === "read") read++;
+      const est = a.estMinutes || 20;
+      if (st === "typed") {
+        typed++;
+      } else if (st === "read") {
+        read++;
+        minsLeft += est * 0.5;
+      } else {
+        minsLeft += est;
+      }
       if (a.core) {
         coreTotal++;
         if (st === "read" || st === "typed") coreDone++;
@@ -617,6 +639,7 @@
     dom.countTyped.textContent = typed;
     dom.countRead.textContent = read;
     dom.countCoreDone.textContent = `${coreDone}/${coreTotal}`;
+    dom.countHoursLeft.textContent = `${(minsLeft / 60).toFixed(1)}h`;
     dom.coreBtnCount.textContent = `(${coreTotal})`;
     dom.foundationsBtnCount.textContent = `(${foundationsTotal})`;
     dom.barTyped.style.width = `${(typed / total) * 100}%`;
@@ -651,7 +674,11 @@
     updateHighlightClasses();
 
     const visCount = state.visibleIds.size;
-    dom.visibleBadge.textContent = `${visCount} shown`;
+    let visMins = 0;
+    for (const id of state.visibleIds) {
+      visMins += state.byId.get(id)?.estMinutes || 20;
+    }
+    dom.visibleBadge.textContent = visCount > 0 ? `${visCount} shown · ${formatDuration(visMins)}` : "0 shown";
     dom.emptyState.classList.toggle("hidden", visCount > 0);
     updateFilterUI();
     updateFocusBanner();
@@ -918,6 +945,7 @@
     dom.insCategory.style.borderColor = catInfo.color;
     dom.insLayer.textContent = `Layer ${a.layer}`;
     dom.insCoreBadge.classList.toggle("hidden", !a.core);
+    dom.insTime.textContent = `~${a.estMinutes || 20}m study`;
     dom.insComplexity.textContent = a.complexity;
 
     dom.insTitle.textContent = a.title;
