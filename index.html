@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CP-Algorithms Dependency Graph — Bottom-Up Curriculum Map</title>
+  <meta name="description" content="Interactive bottom-up dependency graph of the complete cp-algorithms.com curriculum across all 10 categories, with subgraph focus, C++ notes, and progress tracking." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header & Controls -->
+    <header class="topbar">
+      <div class="topbar-row topbar-main">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="dot dot-l0"></span>
+            <span class="dot dot-l1"></span>
+            <span class="dot dot-l2"></span>
+            <span class="dot dot-l3"></span>
+          </div>
+          <div class="brand-text">
+            <h1>CP-Algorithms Atlas</h1>
+            <p class="subtitle">Bottom-up dependency graph · <span id="total-count-label">163</span> articles</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.7" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search algorithms, invariants, C++ notes… ( / )"
+            autocomplete="off"
+            aria-label="Search algorithms"
+          />
+          <button id="clear-search-btn" class="icon-clear hidden" type="button" title="Clear search" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="progress-summary" aria-label="Curriculum progress">
+          <div class="progress-counts">
+            <span class="stat stat-typed" title="Typed in C++"><i class="status-dot typed"></i><b id="count-typed">0</b> Typed</span>
+            <span class="stat stat-read" title="Read"><i class="status-dot read"></i><b id="count-read">0</b> Read</span>
+            <span class="stat stat-core" title="Core syllabus mastery"><b id="count-core-done">0/74</b> Core</span>
+          </div>
+          <div class="progress-bar-track" title="Overall mastery">
+            <div id="bar-typed" class="progress-bar-seg seg-typed"></div>
+            <div id="bar-read" class="progress-bar-seg seg-read"></div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="export-btn" class="btn btn-ghost" type="button" title="Export progress to JSON">Export JSON</button>
+          <label class="btn btn-ghost file-btn" title="Import progress from JSON">
+            Import JSON
+            <input id="import-input" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="theme-btn" class="btn btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+        </div>
+      </div>
+
+      <div class="topbar-row topbar-filters">
+        <div id="category-chips" class="chip-strip" role="group" aria-label="Filter by category"></div>
+
+        <div class="filter-right">
+          <button id="core-only-btn" class="core-toggle" type="button" title="Show only the 74 essential Core CP concepts">
+            ★ Core Only <span id="core-btn-count">(74)</span>
+          </button>
+          <div class="status-pills" role="group" aria-label="Filter by progress">
+            <button class="pill active" data-status="all" type="button">All</button>
+            <button class="pill" data-status="ready" type="button" title="Unread topics whose prerequisites are Read or Typed">Ready</button>
+            <button class="pill" data-status="unread" type="button">Unread</button>
+            <button class="pill" data-status="read" type="button">Read</button>
+            <button class="pill" data-status="typed" type="button">Typed</button>
+          </div>
+          <span id="visible-badge" class="visible-badge">163 shown</span>
+          <button id="reset-filters-btn" class="btn btn-mini hidden" type="button">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Focus Banner (visible when Focus Subgraph is active) -->
+    <div id="focus-banner" class="focus-banner hidden" role="status">
+      <div class="focus-banner-info">
+        <span class="focus-badge">FOCUS SUBGRAPH</span>
+        <strong id="focus-title"></strong>
+        <span id="focus-counts" class="focus-counts"></span>
+      </div>
+      <div class="focus-legend">
+        <span class="legend-item"><i class="legend-swatch prereq"></i>Prerequisites</span>
+        <span class="legend-item"><i class="legend-swatch unlock"></i>Unlocks</span>
+      </div>
+      <button id="exit-focus-btn" class="btn btn-mini" type="button">Exit Focus (Esc)</button>
+    </div>
+
+    <!-- Main Workspace: Graph Canvas Stage + Side Inspector -->
+    <main class="workspace">
+      <section id="canvas-stage" class="canvas-stage" aria-label="Dependency graph">
+        <canvas id="edge-canvas"></canvas>
+
+        <div id="graph-viewport" class="graph-viewport" tabindex="0">
+          <div id="graph-world" class="graph-world">
+            <div id="world-scaler" class="world-scaler"></div>
+          </div>
+        </div>
+
+        <!-- Floating Bottom-Left HUD: Layer Jump & Zoom -->
+        <div class="hud-controls">
+          <div class="hud-group" aria-label="Jump to layer">
+            <button class="hud-btn" data-jump-layer="3" type="button" title="Jump to Layer 3 (Advanced Synthesis)">L3</button>
+            <button class="hud-btn" data-jump-layer="2" type="button" title="Jump to Layer 2 (Structural Engines)">L2</button>
+            <button class="hud-btn" data-jump-layer="1" type="button" title="Jump to Layer 1 (Core Patterns)">L1</button>
+            <button class="hud-btn" data-jump-layer="0" type="button" title="Jump to Layer 0 (Foundational Primitives)">L0</button>
+          </div>
+          <div class="hud-sep"></div>
+          <div class="hud-group" aria-label="Zoom controls">
+            <button id="zoom-out-btn" class="hud-btn" type="button" title="Zoom out">−</button>
+            <span id="zoom-label" class="zoom-label">85%</span>
+            <button id="zoom-in-btn" class="hud-btn" type="button" title="Zoom in">+</button>
+            <button id="zoom-fit-btn" class="hud-btn" type="button" title="Fit visible graph to screen">Fit</button>
+          </div>
+        </div>
+
+        <!-- Empty filter state -->
+        <div id="empty-state" class="empty-state hidden">
+          <p>No algorithms match the current filter.</p>
+          <button id="empty-reset-btn" class="btn btn-primary" type="button">Show All 163 Articles</button>
+        </div>
+
+        <!-- Error state (e.g. if opened over file:// without HTTP server) -->
+        <div id="load-error" class="empty-state hidden"></div>
+      </section>
+
+      <!-- Side Inspector -->
+      <aside id="inspector" class="inspector collapsed" aria-label="Algorithm Inspector">
+        <div id="inspector-empty" class="inspector-placeholder">
+          <div class="placeholder-icon">◈</div>
+          <h2>Select a Node</h2>
+          <p>Click any algorithm card to inspect its <strong>Core Invariant</strong>, <strong>C++ Notes</strong>, prerequisites, and unlocked topics.</p>
+          <ul class="shortcut-list">
+            <li><kbd>/</kbd> Search curriculum</li>
+            <li><kbd>F</kbd> Focus Subgraph chain</li>
+            <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Mark Unread / Read / Typed</li>
+            <li><kbd>Esc</kbd> Clear selection</li>
+          </ul>
+        </div>
+
+        <div id="inspector-body" class="inspector-body hidden">
+          <div class="inspector-top">
+            <div class="inspector-badges">
+              <span id="ins-category" class="badge-cat"></span>
+              <span id="ins-layer" class="badge-layer"></span>
+              <span id="ins-core-badge" class="badge-core hidden">★ Core</span>
+              <span id="ins-complexity" class="badge-complexity"></span>
+            </div>
+            <button id="ins-close-btn" class="btn-close" type="button" title="Close inspector" aria-label="Close inspector">✕</button>
+          </div>
+
+          <h2 id="ins-title" class="ins-title"></h2>
+          <p id="ins-subcat" class="ins-subcat"></p>
+
+          <div class="ins-actions-row">
+            <a id="ins-ext-link" class="btn btn-primary ext-cta" href="#" target="_blank" rel="noopener noreferrer">
+              Open Article ↗
+            </a>
+            <button id="ins-focus-btn" class="btn btn-outline" type="button">
+              Focus Subgraph
+            </button>
+          </div>
+
+          <div class="ins-section">
+            <div class="ins-section-label">Progress Status</div>
+            <div class="status-segmented" role="group" aria-label="Mark progress">
+              <button class="seg-btn" data-set-status="unread" type="button">Unread</button>
+              <button class="seg-btn" data-set-status="read" type="button">Read</button>
+              <button class="seg-btn" data-set-status="typed" type="button">Typed</button>
+            </div>
+          </div>
+
+          <div class="ins-section">
+            <div class="ins-section-label">Core Invariant</div>
+            <div id="ins-invariant" class="ins-card invariant-card"></div>
+          </div>
+
+          <div class="ins-section">
+            <div class="ins-section-label">C++ Implementation Notes</div>
+            <div id="ins-cpp" class="ins-card cpp-card"></div>
+          </div>
+
+          <div class="ins-section">
+            <div class="ins-section-label">
+              Prerequisites <span id="ins-prereq-count" class="count-pill">0</span>
+            </div>
+            <div id="ins-prereqs" class="dep-list"></div>
+          </div>
+
+          <div class="ins-section">
+            <div class="ins-section-label">
+              Unlocks <span id="ins-unlock-count" class="count-pill">0</span>
+            </div>
+            <div id="ins-unlocks" class="dep-list"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

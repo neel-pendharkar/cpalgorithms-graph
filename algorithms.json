@@ -1,0 +1,2556 @@
+{
+  "meta": {
+    "title": "cp-algorithms.com Curriculum Dependency Graph",
+    "source": "https://cp-algorithms.com/navigation.html",
+    "articleCount": 163,
+    "coreCount": 74,
+    "categoryCount": 10
+  },
+  "categories": [
+    {
+      "name": "Algebra",
+      "color": "#a78bfa",
+      "short": "Algebra"
+    },
+    {
+      "name": "Data Structures",
+      "color": "#38bdf8",
+      "short": "Data Struct"
+    },
+    {
+      "name": "Dynamic Programming",
+      "color": "#fbbf24",
+      "short": "DP"
+    },
+    {
+      "name": "String Processing",
+      "color": "#fb7185",
+      "short": "Strings"
+    },
+    {
+      "name": "Linear Algebra",
+      "color": "#818cf8",
+      "short": "LinAlg"
+    },
+    {
+      "name": "Combinatorics",
+      "color": "#fb923c",
+      "short": "Combo"
+    },
+    {
+      "name": "Numerical Methods",
+      "color": "#2dd4bf",
+      "short": "Numerical"
+    },
+    {
+      "name": "Geometry",
+      "color": "#a3e635",
+      "short": "Geometry"
+    },
+    {
+      "name": "Graphs",
+      "color": "#34d399",
+      "short": "Graphs"
+    },
+    {
+      "name": "Miscellaneous",
+      "color": "#94a3b8",
+      "short": "Misc"
+    }
+  ],
+  "layers": [
+    {
+      "id": 0,
+      "name": "Layer 0 — Foundational Primitives",
+      "subtitle": "Atomic building blocks, math axioms & base traversals"
+    },
+    {
+      "id": 1,
+      "name": "Layer 1 — Core Patterns & Bridges",
+      "subtitle": "Fundamental algorithms, trees, DP & linear scans"
+    },
+    {
+      "id": 2,
+      "name": "Layer 2 — Structural Engines",
+      "subtitle": "Compositions, algebraic machinery & classic graph engines"
+    },
+    {
+      "id": 3,
+      "name": "Layer 3 — Advanced Synthesis",
+      "subtitle": "Polynomial transforms, network flows, planar geometry & DP optimizations"
+    }
+  ],
+  "articles": [
+    {
+      "id": "algebra/binary-exp",
+      "title": "Binary Exponentiation",
+      "category": "Algebra",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/algebra/binary-exp.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(log n)",
+      "invariant": "Decompose exponent e in binary: a^e is the product of a^(2^k) over set bits k of e.",
+      "cppNotes": "Always reduce base %= mod first; use uint64_t or __int128 for multiplication if mod > 2e9."
+    },
+    {
+      "id": "algebra/euclid-algorithm",
+      "title": "Euclidean algorithm for computing the greatest common divisor",
+      "category": "Algebra",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(log min(a, b))",
+      "invariant": "gcd(a, b) = gcd(b, a mod b) preserves the set of common divisors while shrinking arguments exponentially.",
+      "cppNotes": "In C++17+, std::gcd(a, b) in <numeric> handles signed/unsigned safely; lcm(a, b) = a / gcd(a, b) * b avoids overflow."
+    },
+    {
+      "id": "algebra/extended-euclid-algorithm",
+      "title": "Extended Euclidean Algorithm",
+      "category": "Algebra",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/euclid-algorithm"
+      ],
+      "complexity": "O(log min(a, b))",
+      "invariant": "Back-substituting Euclidean quotients maintains Bezout's identity a*x + b*y = gcd(a, b) at every step.",
+      "cppNotes": "Iterative version avoids stack overhead; beware signed overflow when scaling coefficients by a/g or b/g."
+    },
+    {
+      "id": "algebra/linear-diophantine-equation",
+      "title": "Linear Diophantine Equations",
+      "category": "Algebra",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/algebra/linear-diophantine-equation.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/extended-euclid-algorithm"
+      ],
+      "complexity": "O(log min(a, b))",
+      "invariant": "ax + by = c has integer solutions iff gcd(a, b) | c, and all solutions shift by (b/g, -a/g).",
+      "cppNotes": "Handle a == 0 or b == 0 edge cases separately before shifting solution intervals into [minx, maxx]."
+    },
+    {
+      "id": "algebra/fibonacci-numbers",
+      "title": "Fibonacci Numbers",
+      "category": "Algebra",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/algebra/fibonacci-numbers.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "algebra/binary-exp"
+      ],
+      "complexity": "O(log n)",
+      "invariant": "Fibonacci recurrence is a linear operator whose n-th state is obtained via 2x2 matrix exponentiation or fast doubling.",
+      "cppNotes": "Fast doubling F(2k) = F(k)(2F(k+1)-F(k)) is faster and cleaner than general matrix multiplication."
+    },
+    {
+      "id": "algebra/sieve-of-eratosthenes",
+      "title": "Sieve of Eratosthenes",
+      "category": "Algebra",
+      "subcategory": "Prime numbers",
+      "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(n log log n)",
+      "invariant": "Every composite x <= n has a prime factor p <= sqrt(x), so crossing multiples of primes up to sqrt(n) marks all composites.",
+      "cppNotes": "Use vector<bool> or bitset for memory efficiency; start inner loop at i * 1LL * i and use segmented sieve above 10^7."
+    },
+    {
+      "id": "algebra/prime-sieve-linear",
+      "title": "Linear Sieve",
+      "category": "Algebra",
+      "subcategory": "Prime numbers",
+      "url": "https://cp-algorithms.com/algebra/prime-sieve-linear.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/sieve-of-eratosthenes"
+      ],
+      "complexity": "O(n)",
+      "invariant": "Each composite i * p is crossed off exactly once when p equals its smallest prime factor lp[i * p].",
+      "cppNotes": "Storing lp[i] lets you factorize any x <= n in O(log x) time via repeated division x /= lp[x]."
+    },
+    {
+      "id": "algebra/primality_tests",
+      "title": "Primality tests",
+      "category": "Algebra",
+      "subcategory": "Prime numbers",
+      "url": "https://cp-algorithms.com/algebra/primality_tests.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/binary-exp",
+        "algebra/sieve-of-eratosthenes"
+      ],
+      "complexity": "O(k log^3 n)",
+      "invariant": "Miller-Rabin tests Fermat's witness plus non-trivial square roots of 1 mod n along n - 1 = 2^s * d.",
+      "cppNotes": "For all 64-bit integers, deterministic bases {2,3,5,7,11,13,17,19,23,29,31,37} give zero false positives using __int128."
+    },
+    {
+      "id": "algebra/factorization",
+      "title": "Integer factorization",
+      "category": "Algebra",
+      "subcategory": "Prime numbers",
+      "url": "https://cp-algorithms.com/algebra/factorization.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/primality_tests",
+        "algebra/euclid-algorithm",
+        "others/tortoise_and_hare"
+      ],
+      "complexity": "O(n^(1/4))",
+      "invariant": "Pollard's rho detects cycle collisions in x_{k+1} = x_k^2 + c (mod n) to expose non-trivial gcd(|x - y|, n).",
+      "cppNotes": "Always check primality with Miller-Rabin first, multiply differences in batches of 128 before taking gcd (Brent's optimization)."
+    },
+    {
+      "id": "algebra/phi-function",
+      "title": "Euler's totient function",
+      "category": "Algebra",
+      "subcategory": "Number-theoretic functions",
+      "url": "https://cp-algorithms.com/algebra/phi-function.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/sieve-of-eratosthenes",
+        "algebra/euclid-algorithm"
+      ],
+      "complexity": "O(sqrt(n)) / O(n log log n)",
+      "invariant": "phi(n) is multiplicative and counts integers <= n coprime to n: phi(n) = n * prod(1 - 1/p).",
+      "cppNotes": "Use Euler's theorem a^phi(m) == 1 (mod m) only when gcd(a, m) == 1; otherwise use generalized Euler reduction."
+    },
+    {
+      "id": "algebra/divisors",
+      "title": "Number of divisors / sum of divisors",
+      "category": "Algebra",
+      "subcategory": "Number-theoretic functions",
+      "url": "https://cp-algorithms.com/algebra/divisors.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/sieve-of-eratosthenes"
+      ],
+      "complexity": "O(sqrt(n))",
+      "invariant": "From prime factorization prod p_i^e_i, d(n) = prod(e_i + 1) and sigma(n) = prod((p_i^(e_i+1) - 1)/(p_i - 1)).",
+      "cppNotes": "For batch queries up to N, precompute lp[] with a sieve or accumulate divisor sums in O(N log N)."
+    },
+    {
+      "id": "algebra/module-inverse",
+      "title": "Modular Inverse",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/module-inverse.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/binary-exp",
+        "algebra/extended-euclid-algorithm"
+      ],
+      "complexity": "O(log m)",
+      "invariant": "a^-1 mod m exists iff gcd(a, m) = 1, computable via Extended Euclid or a^(m-2) mod m when m is prime.",
+      "cppNotes": "Precompute inv[1..N] in O(N) via inv[i] = mod - (mod / i) * inv[mod % i] % mod for prime mod."
+    },
+    {
+      "id": "algebra/linear_congruence_equation",
+      "title": "Linear Congruence Equation",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/linear_congruence_equation.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "algebra/extended-euclid-algorithm",
+        "algebra/module-inverse"
+      ],
+      "complexity": "O(log m)",
+      "invariant": "ax == b (mod m) reduces to ax + my = b, solvable iff gcd(a, m) | b with gcd(a, m) solutions mod m.",
+      "cppNotes": "Divide a, b, m by g = gcd(a, m) first so a/g becomes invertible modulo m/g."
+    },
+    {
+      "id": "algebra/chinese-remainder-theorem",
+      "title": "Chinese Remainder Theorem",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/chinese-remainder-theorem.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "algebra/linear_congruence_equation",
+        "algebra/module-inverse"
+      ],
+      "complexity": "O(k log M)",
+      "invariant": "A system x == a_i (mod m_i) with pairwise coprime moduli uniquely determines x modulo prod(m_i).",
+      "cppNotes": "For non-coprime moduli, merge congruences pairwise using Extended Euclid; watch intermediate overflow with __int128."
+    },
+    {
+      "id": "algebra/garners-algorithm",
+      "title": "Garner's Algorithm",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/garners-algorithm.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "algebra/chinese-remainder-theorem",
+        "algebra/big-integer"
+      ],
+      "complexity": "O(k^2)",
+      "invariant": "Mixed-radix representation x = x0 + x1*p1 + x2*p1*p2 + ... reconstructs huge CRT outputs without big-int division.",
+      "cppNotes": "Compute mixed-radix digits x_i modulo p_i using modular inverses, then evaluate or reduce mod M at the end."
+    },
+    {
+      "id": "algebra/factorial-modulo",
+      "title": "Factorial modulo p",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/factorial-modulo.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/binary-exp",
+        "algebra/module-inverse"
+      ],
+      "complexity": "O(p log_p n)",
+      "invariant": "By Wilson's theorem (p-1)! == -1 (mod p), factorial blocks of length p collapse while stripping multiples of p recursively.",
+      "cppNotes": "Precompute factorials mod p up to p-1 if p <= 10^6; this handles n! mod p even when p <= n."
+    },
+    {
+      "id": "algebra/discrete-log",
+      "title": "Discrete Log",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/discrete-log.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/binary-exp",
+        "algebra/euclid-algorithm",
+        "algebra/phi-function"
+      ],
+      "complexity": "O(sqrt(m))",
+      "invariant": "Baby-step Giant-step splits x = n*p - q into a^(np) == b * a^q (mod m) for meet-in-the-middle lookup.",
+      "cppNotes": "Handle a == 0 or gcd(a, m) > 1 by peeling factors before running BSGS; unordered_map or sorted vector works."
+    },
+    {
+      "id": "algebra/primitive-root",
+      "title": "Primitive Root",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/primitive-root.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/phi-function",
+        "algebra/binary-exp",
+        "algebra/sieve-of-eratosthenes"
+      ],
+      "complexity": "O(g * log(phi) * d)",
+      "invariant": "g is a primitive root mod n iff g^(phi(n)/p) != 1 (mod n) for every prime factor p of phi(n).",
+      "cppNotes": "Primitive roots exist only for n in {1, 2, 4, p^k, 2p^k}; smallest root is usually tiny so brute-force g is fast."
+    },
+    {
+      "id": "algebra/discrete-root",
+      "title": "Discrete Root",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/discrete-root.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "algebra/primitive-root",
+        "algebra/discrete-log"
+      ],
+      "complexity": "O(sqrt(p))",
+      "invariant": "With primitive root g, x^k == a (mod p) transforms via x = g^y into a linear congruence / discrete log g^(ky) == a.",
+      "cppNotes": "Handle a == 0 separately; enumerate all solutions by stepping y by phi(p) / gcd(k, phi(p))."
+    },
+    {
+      "id": "algebra/montgomery_multiplication",
+      "title": "Montgomery Multiplication",
+      "category": "Algebra",
+      "subcategory": "Modular arithmetic",
+      "url": "https://cp-algorithms.com/algebra/montgomery_multiplication.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/binary-exp",
+        "algebra/extended-euclid-algorithm"
+      ],
+      "complexity": "O(1) per mul",
+      "invariant": "Represent x as x*R mod N for R = 2^64 so modular reduction replaces expensive division with shifts and multiplication.",
+      "cppNotes": "Use uint64_t / __uint128_t and precompute -N^-1 mod 2^64 via Newton lifting (5 iterations)."
+    },
+    {
+      "id": "algebra/balanced-ternary",
+      "title": "Balanced Ternary",
+      "category": "Algebra",
+      "subcategory": "Number systems",
+      "url": "https://cp-algorithms.com/algebra/balanced-ternary.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(log_3 n)",
+      "invariant": "Every integer has a unique base-3 representation using digits {-1, 0, +1} by carrying 2 -> -1 + 1*3.",
+      "cppNotes": "Useful for weight-balance problems; represent digits in a vector<int> from LSB to MSB and normalize carries."
+    },
+    {
+      "id": "algebra/gray-code",
+      "title": "Gray code",
+      "category": "Algebra",
+      "subcategory": "Number systems",
+      "url": "https://cp-algorithms.com/algebra/gray-code.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(1) per code",
+      "invariant": "G(n) = n ^ (n >> 1) maps consecutive integers to codes differing by exactly one bit.",
+      "cppNotes": "Inverse G^-1(g) XOR-folds bits downward: for (int mask = g >> 1; mask; mask >>= 1) g ^= mask."
+    },
+    {
+      "id": "algebra/bit-manipulation",
+      "title": "Bit manipulation",
+      "category": "Algebra",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/algebra/bit-manipulation.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(1) per op",
+      "invariant": "Two's complement represents -x as ~x + 1, making x & -x isolate the lowest set bit.",
+      "cppNotes": "Prefer 1ULL << k over 1 << k for k >= 31; use <bit> (popcount, countr_zero) in C++20 or __builtin_popcountll."
+    },
+    {
+      "id": "algebra/all-submasks",
+      "title": "Enumerating submasks of a bitmask",
+      "category": "Algebra",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/algebra/all-submasks.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(3^n) total",
+      "invariant": "Iterating s = (s - 1) & m visits every submask of m in strictly decreasing order without duplicates.",
+      "cppNotes": "Always check termination explicitly after handling s == 0, because (0 - 1) & m wraps back to m."
+    },
+    {
+      "id": "algebra/big-integer",
+      "title": "Arbitrary-Precision Arithmetic",
+      "category": "Algebra",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/algebra/big-integer.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(d^2) mul, O(d) add",
+      "invariant": "Represent arbitrarily large integers in base 10^9 so each limb fits in 32 bits and limb products fit in 64 bits.",
+      "cppNotes": "Use vector<uint32_t> with BASE = 1e9; store limbs little-endian and strip trailing zeros after subtraction or multiplication."
+    },
+    {
+      "id": "algebra/fft",
+      "title": "Fast Fourier transform",
+      "category": "Algebra",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/algebra/fft.html",
+      "layer": 3,
+      "core": true,
+      "deps": [
+        "algebra/binary-exp",
+        "algebra/bit-manipulation",
+        "algebra/module-inverse"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Evaluate degree-n polynomials at n-th roots of unity via divide-and-conquer parity splitting, multiply pointwise, and invert.",
+      "cppNotes": "Use iterative bit-reversal permutation; prefer NTT (mod 998244353, root 3) over complex<double> whenever exact modulo is needed."
+    },
+    {
+      "id": "algebra/polynomial",
+      "title": "Operations on polynomials and series",
+      "category": "Algebra",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/algebra/polynomial.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "algebra/fft",
+        "algebra/module-inverse"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Newton's method on formal power series doubles precision per step: B_{2k} = B_k * (2 - A * B_k) mod x^{2k}.",
+      "cppNotes": "Keep polynomial inverse, ln, exp, sqrt, and multipoint evaluation modular around a single NTT multiply helper."
+    },
+    {
+      "id": "algebra/continued-fractions",
+      "title": "Continued fractions",
+      "category": "Algebra",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/algebra/continued-fractions.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "algebra/euclid-algorithm"
+      ],
+      "complexity": "O(log max(p, q))",
+      "invariant": "Successive Euclidean quotients generate the unique continued fraction [a0; a1, ..., ak] and best rational convergents.",
+      "cppNotes": "Use __int128 for convergent numerators/denominators when denominators exceed 10^9."
+    },
+    {
+      "id": "algebra/factoring-exp",
+      "title": "Factoring Exponentiation",
+      "category": "Algebra",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/algebra/factoring-exp.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "algebra/primality_tests",
+        "algebra/factorization",
+        "algebra/phi-function"
+      ],
+      "complexity": "O(n^(1/4) + log^2 n)",
+      "invariant": "Using Carmichael/totient factorization, exponent reduction holds for arbitrary composite moduli and non-coprime bases.",
+      "cppNotes": "For large exponents b >= phi(m), reduce a^b mod m as a^(phi(m) + b % phi(m)) mod m."
+    },
+    {
+      "id": "data_structures/stack_queue_modification",
+      "title": "Minimum Stack / Minimum Queue",
+      "category": "Data Structures",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(1) amortized",
+      "invariant": "Store pairs (val, current_min) in a stack, or simulate a queue with two min-stacks to preserve O(1) extremum queries.",
+      "cppNotes": "A monotonic deque gives sliding-window min/max in O(n) total without two-stack overhead."
+    },
+    {
+      "id": "data_structures/sparse-table",
+      "title": "Sparse Table",
+      "category": "Data Structures",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/data_structures/sparse-table.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(n log n) build, O(1) RMQ",
+      "invariant": "Idempotent operations (min/max/gcd) allow overlapping power-of-two intervals [L, L+2^k) and [R-2^k+1, R] in O(1).",
+      "cppNotes": "Precompute lg[i] = lg[i >> 1] + 1 up to N; keep the sparse dimension first st[K][N] for cache locality."
+    },
+    {
+      "id": "data_structures/disjoint_set_union",
+      "title": "Disjoint Set Union",
+      "category": "Data Structures",
+      "subcategory": "Trees",
+      "url": "https://cp-algorithms.com/data_structures/disjoint_set_union.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(alpha(n)) amortized",
+      "invariant": "Path compression flattens parent pointers while union-by-size/rank keeps tree height bounded by inverse Ackermann.",
+      "cppNotes": "Initialize parent[i] = i and sz[i] = 1; skip path compression (use rollback stack) when DSU undo is needed."
+    },
+    {
+      "id": "data_structures/fenwick",
+      "title": "Fenwick Tree",
+      "category": "Data Structures",
+      "subcategory": "Trees",
+      "url": "https://cp-algorithms.com/data_structures/fenwick.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(log n)",
+      "invariant": "Index i stores sum over (i - (i & -i), i], enabling prefix updates via i += i & -i and queries via i -= i & -i.",
+      "cppNotes": "Always use 1-based indexing; supports lower_bound (binary lifting on BIT) in O(log n) for order statistics."
+    },
+    {
+      "id": "data_structures/sqrt_decomposition",
+      "title": "Sqrt Decomposition",
+      "category": "Data Structures",
+      "subcategory": "Trees",
+      "url": "https://cp-algorithms.com/data_structures/sqrt_decomposition.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(sqrt(n)) per op",
+      "invariant": "Partition array into blocks of size B ~ sqrt(n) so updates touch 1 block and range queries scan <= 2B ends + n/B blocks.",
+      "cppNotes": "Mo's algorithm sorts offline queries by (l/B, r) with alternating r-direction (Hilbert order) to cut pointer moves."
+    },
+    {
+      "id": "data_structures/segment_tree",
+      "title": "Segment Tree",
+      "category": "Data Structures",
+      "subcategory": "Trees",
+      "url": "https://cp-algorithms.com/data_structures/segment_tree.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "num_methods/binary_search"
+      ],
+      "complexity": "O(log n) per op",
+      "invariant": "Each internal node stores associative aggregates of a dyadic range; any [L, R] decomposes into O(log n) canonical nodes.",
+      "cppNotes": "Allocate 4*N array (or 2*N iterative bottom-up); push lazy tags strictly before recursing into children."
+    },
+    {
+      "id": "data_structures/treap",
+      "title": "Treap",
+      "category": "Data Structures",
+      "subcategory": "Trees",
+      "url": "https://cp-algorithms.com/data_structures/treap.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "data_structures/randomized_heap"
+      ],
+      "complexity": "O(log n) expected",
+      "invariant": "Maintain BST order by key (or implicit size) and heap order by random priority; split and merge preserve both invariants.",
+      "cppNotes": "Use mt19937 rng for priorities; implicit treap handles range reverse, cut, and paste cleanly via lazy rev flags."
+    },
+    {
+      "id": "data_structures/sqrt-tree",
+      "title": "Sqrt Tree",
+      "category": "Data Structures",
+      "subcategory": "Trees",
+      "url": "https://cp-algorithms.com/data_structures/sqrt-tree.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "data_structures/sqrt_decomposition",
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(n log log n) build, O(1) query",
+      "invariant": "Recursively split blocks of size sqrt(n) with prefix/suffix/between tables so any associative query takes O(1) via XOR bit-length.",
+      "cppNotes": "Pad N to a power of 2; rare in contests unless strict O(1) non-idempotent range queries are forced."
+    },
+    {
+      "id": "data_structures/randomized_heap",
+      "title": "Randomized Heap",
+      "category": "Data Structures",
+      "subcategory": "Trees",
+      "url": "https://cp-algorithms.com/data_structures/randomized_heap.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(log n) expected",
+      "invariant": "Randomly swapping left/right children on merge balances expected path length to O(log n) without height metadata.",
+      "cppNotes": "Ideal for meldable priority queues (e.g., k-shortest paths Eppstein) where persistent or fast merge is required."
+    },
+    {
+      "id": "data_structures/deleting_in_log_n",
+      "title": "Deleting from a data structure in O(T(n) log n)",
+      "category": "Data Structures",
+      "subcategory": "Advanced",
+      "url": "https://cp-algorithms.com/data_structures/deleting_in_log_n.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "data_structures/segment_tree",
+        "data_structures/disjoint_set_union"
+      ],
+      "complexity": "O(T(n) log n)",
+      "invariant": "Map each item's active lifetime [l, r] onto O(log Q) nodes of a query-time segment tree and DFS with rollback.",
+      "cppNotes": "Use DSU with a history stack (no path compression!) to undo unions when backtracking from segment-tree leaves."
+    },
+    {
+      "id": "dynamic_programming/intro-to-dp",
+      "title": "Introduction to Dynamic Programming",
+      "category": "Dynamic Programming",
+      "subcategory": "Dynamic Programming",
+      "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "Problem-dependent",
+      "invariant": "Define states capturing sufficient history so optimal substructure and overlapping subproblems form an acyclic DAG.",
+      "cppNotes": "Choose top-down memoization for sparse state spaces and bottom-up loops for tight constant factors and rolling arrays."
+    },
+    {
+      "id": "dynamic_programming/knapsack",
+      "title": "Knapsack Problem",
+      "category": "Dynamic Programming",
+      "subcategory": "Dynamic Programming",
+      "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(n * W)",
+      "invariant": "0-1 knapsack iterates capacity W downward so each item contributes once; unbounded knapsack iterates upward.",
+      "cppNotes": "Use bitset<MAXW> for subset-sum in O(n * W / 64), or binary splitting of counts for bounded knapsack."
+    },
+    {
+      "id": "dynamic_programming/longest_increasing_subsequence",
+      "title": "Longest increasing subsequence",
+      "category": "Dynamic Programming",
+      "subcategory": "Dynamic Programming",
+      "url": "https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "dynamic_programming/intro-to-dp",
+        "num_methods/binary_search"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Maintain d[len] = smallest possible tail of an increasing subsequence of length len, which remains strictly increasing.",
+      "cppNotes": "Use lower_bound for strictly increasing and upper_bound for non-decreasing; track parent indices to reconstruct."
+    },
+    {
+      "id": "dynamic_programming/divide-and-conquer-dp",
+      "title": "Divide and Conquer DP",
+      "category": "Dynamic Programming",
+      "subcategory": "DP optimizations",
+      "url": "https://cp-algorithms.com/dynamic_programming/divide-and-conquer-dp.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "dynamic_programming/intro-to-dp",
+        "num_methods/binary_search"
+      ],
+      "complexity": "O(k * n log n)",
+      "invariant": "When optimal split point opt(i, j) <= opt(i, j+1) (quadrangle inequality), solving midpoint fixes split bounds for both halves.",
+      "cppNotes": "Ensure cost(l, r) satisfies quadrangle inequality; if cost is hard to compute randomly, pair with a Mo-style two-pointer."
+    },
+    {
+      "id": "dynamic_programming/knuth-optimization",
+      "title": "Knuth's Optimization",
+      "category": "Dynamic Programming",
+      "subcategory": "DP optimizations",
+      "url": "https://cp-algorithms.com/dynamic_programming/knuth-optimization.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "dynamic_programming/divide-and-conquer-dp"
+      ],
+      "complexity": "O(n^2)",
+      "invariant": "For interval DP with quadrangle inequality and monotonicity, opt[i][j-1] <= opt[i][j] <= opt[i+1][j] amortizes inner loops to O(n^2).",
+      "cppNotes": "Initialize opt[i][i] = i and iterate interval length len = 2..n; double-check cost(a,c)+cost(b,d) <= cost(a,d)+cost(b,c)."
+    },
+    {
+      "id": "dynamic_programming/profile-dynamics",
+      "title": "Dynamic Programming on Broken Profile. Problem \"Parquet\"",
+      "category": "Dynamic Programming",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/dynamic_programming/profile-dynamics.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "dynamic_programming/intro-to-dp",
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(n * m * 2^n)",
+      "invariant": "Process grid column-by-column (or cell-by-cell), encoding the jagged frontier occupancy in an n-bit mask.",
+      "cppNotes": "Broken-profile cell-by-cell transitions require only O(1) branches per state instead of enumerating 2^n transitions."
+    },
+    {
+      "id": "dynamic_programming/zero_matrix",
+      "title": "Finding the largest zero submatrix",
+      "category": "Dynamic Programming",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/dynamic_programming/zero_matrix.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "dynamic_programming/intro-to-dp",
+        "data_structures/stack_queue_modification"
+      ],
+      "complexity": "O(n * m)",
+      "invariant": "Compute consecutive zero heights above each cell per row, reducing max zero submatrix to largest histogram rectangle.",
+      "cppNotes": "Monotonic stack finds left/right nearest smaller height in O(m) per row with sentinel -1 at boundaries."
+    },
+    {
+      "id": "string/string-hashing",
+      "title": "String Hashing",
+      "category": "String Processing",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/string/string-hashing.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(n) build, O(1) substr",
+      "invariant": "Polynomial rolling hash H(s) = sum s[i]*p^i mod M maps equal substrings to identical hashes with collision probability ~1/M.",
+      "cppNotes": "Always use double hashing (two distinct mods like 10^9+7 and 10^9+9) or 2^64-1 Mersenne mod to avoid birthday/anti-hash tests."
+    },
+    {
+      "id": "string/rabin-karp",
+      "title": "Rabin-Karp for String Matching",
+      "category": "String Processing",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/string/rabin-karp.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "string/string-hashing"
+      ],
+      "complexity": "O(n + m)",
+      "invariant": "Precompute prefix hashes so any m-length window hash shifts in O(1) to match the pattern hash.",
+      "cppNotes": "Compare h[i+m] - h[i] == hash(p) * pow_p[i] mod M to avoid modular division entirely."
+    },
+    {
+      "id": "string/prefix-function",
+      "title": "Prefix function - Knuth-Morris-Pratt",
+      "category": "String Processing",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/string/prefix-function.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(n)",
+      "invariant": "pi[i] is the longest proper prefix of s[0..i] that is also a suffix; fallback jumps j = pi[j-1] decrease total potential.",
+      "cppNotes": "Concatenate pattern + '#' + text to find occurrences in O(n+m); use KMP automaton aut[i][c] for DP on strings."
+    },
+    {
+      "id": "string/z-function",
+      "title": "Z-function",
+      "category": "String Processing",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/string/z-function.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(n)",
+      "invariant": "Maintain rightmost Z-box [l, r] matching s[0..r-l]; initialize z[i] = min(r - i, z[i - l]) before extending.",
+      "cppNotes": "Never extend z[0] = 0; concatenate pattern + '$' + text just like KMP for pattern matching."
+    },
+    {
+      "id": "string/suffix-array",
+      "title": "Suffix Array",
+      "category": "String Processing",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/string/suffix-array.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "algebra/bit-manipulation",
+        "data_structures/sparse-table"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Sort cyclic shifts of length 2^k via radix/counting sort on pairs (rank[i], rank[i + 2^k]), then build Kasai LCP in O(n).",
+      "cppNotes": "Append a sentinel '\\0' smaller than all characters; pair LCP with a Sparse Table for O(1) arbitrary LCP queries."
+    },
+    {
+      "id": "string/aho_corasick",
+      "title": "Aho-Corasick algorithm",
+      "category": "String Processing",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/string/aho_corasick.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "string/prefix-function",
+        "graph/breadth-first-search"
+      ],
+      "complexity": "O(sum |p_i| + |T|)",
+      "invariant": "Build a trie of patterns augmented with KMP failure links to the longest proper suffix state present in the trie.",
+      "cppNotes": "Compute failure links and DFA go[v][c] transitions via BFS from root; cache exit/output links to avoid O(sum |p|) traversal."
+    },
+    {
+      "id": "string/suffix-tree-ukkonen",
+      "title": "Suffix Tree",
+      "category": "String Processing",
+      "subcategory": "Advanced",
+      "url": "https://cp-algorithms.com/string/suffix-tree-ukkonen.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "string/suffix-array"
+      ],
+      "complexity": "O(n log |Sigma|)",
+      "invariant": "Ukkonen extends implicit suffix trees online using active point (node, edge, length) and suffix links in amortized O(1)/char.",
+      "cppNotes": "Encode edge labels as [l, r) half-open slices; set global end pointer to phase+1 for O(1) leaf extension."
+    },
+    {
+      "id": "string/suffix-automaton",
+      "title": "Suffix Automaton",
+      "category": "String Processing",
+      "subcategory": "Advanced",
+      "url": "https://cp-algorithms.com/string/suffix-automaton.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "string/prefix-function",
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(n)",
+      "invariant": "Minimal DFA recognizing all suffixes groups substrings with identical endpos sets into <= 2n-1 equivalence states.",
+      "cppNotes": "Maintain len[v] and suffix link link[v]; accumulate occurrence counts by propagating in decreasing len[v] order."
+    },
+    {
+      "id": "string/lyndon_factorization",
+      "title": "Lyndon factorization",
+      "category": "String Processing",
+      "subcategory": "Advanced",
+      "url": "https://cp-algorithms.com/string/lyndon_factorization.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "string/z-function"
+      ],
+      "complexity": "O(n)",
+      "invariant": "Duval's algorithm partitions s into non-increasing Lyndon words (strictly smaller than all proper suffixes) via 3 pointers.",
+      "cppNotes": "Minimum cyclic shift of s is the start of the last Lyndon factor crossing index n in s + s."
+    },
+    {
+      "id": "string/expression_parsing",
+      "title": "Expression parsing",
+      "category": "String Processing",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/string/expression_parsing.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(n)",
+      "invariant": "Shunting-yard / recursive descent resolves operator precedence and associativity via separate value and operator stacks.",
+      "cppNotes": "Distinguish unary +/- from binary +/- using a boolean may_be_unary flag right after '(' or an operator."
+    },
+    {
+      "id": "string/manacher",
+      "title": "Manacher's Algorithm - Finding all sub-palindromes in O(N)",
+      "category": "String Processing",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/string/manacher.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "string/z-function"
+      ],
+      "complexity": "O(n)",
+      "invariant": "Mirroring inside the rightmost palindrome [l, r] initializes radius d[i] = min(d[l+r-i], r-i) for O(n) total expansions.",
+      "cppNotes": "Inserting '#' sentinels (e.g., #a#b#a#) unifies odd and even palindrome lengths into a single array."
+    },
+    {
+      "id": "string/main_lorentz",
+      "title": "Finding repetitions",
+      "category": "String Processing",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/string/main_lorentz.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "string/z-function"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Divide-and-conquer finds tandem repeats crossing the midpoint in O(n) using forward/reverse Z-functions on halves.",
+      "cppNotes": "Be careful to avoid double-counting boundary squares where l1 + l2 >= length and center falls on left vs right half."
+    },
+    {
+      "id": "linear_algebra/linear-system-gauss",
+      "title": "Gauss & System of Linear Equations",
+      "category": "Linear Algebra",
+      "subcategory": "Matrices",
+      "url": "https://cp-algorithms.com/linear_algebra/linear-system-gauss.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "algebra/module-inverse"
+      ],
+      "complexity": "O(n^3)",
+      "invariant": "Row-echelon elimination with partial pivoting preserves the solution set while transforming A into upper triangular form.",
+      "cppNotes": "Use partial pivoting (max |a[i][col]|) for floats and eps = 1e-9; over GF(2), represent rows with std::bitset for O(n^3 / 64)."
+    },
+    {
+      "id": "linear_algebra/determinant-gauss",
+      "title": "Gauss & Determinant",
+      "category": "Linear Algebra",
+      "subcategory": "Matrices",
+      "url": "https://cp-algorithms.com/linear_algebra/determinant-gauss.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "linear_algebra/linear-system-gauss"
+      ],
+      "complexity": "O(n^3)",
+      "invariant": "Row addition leaves det(A) unchanged, scaling multiplies det(A), and row swap flips sign; triangular det is prod(a[i][i]).",
+      "cppNotes": "Over arbitrary modulo M (even composite), perform Euclidean-like row swaps/subtractions in O(n^3 log M) without inverses."
+    },
+    {
+      "id": "linear_algebra/determinant-kraut",
+      "title": "Kraut & Determinant",
+      "category": "Linear Algebra",
+      "subcategory": "Matrices",
+      "url": "https://cp-algorithms.com/linear_algebra/determinant-kraut.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "linear_algebra/determinant-gauss",
+        "algebra/big-integer"
+      ],
+      "complexity": "O(n^3)",
+      "invariant": "Crout's LU decomposition computes det(A) = prod(L[i][i]) * prod(U[i][i]) with exact arbitrary-precision arithmetic.",
+      "cppNotes": "Avoids division-by-zero pivoting issues in symbolic/big-int settings; check zero diagonal pivots carefully."
+    },
+    {
+      "id": "linear_algebra/rank-matrix",
+      "title": "Rank of a matrix",
+      "category": "Linear Algebra",
+      "subcategory": "Matrices",
+      "url": "https://cp-algorithms.com/linear_algebra/rank-matrix.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "linear_algebra/linear-system-gauss"
+      ],
+      "complexity": "O(n * m * min(n, m))",
+      "invariant": "Rank equals the number of non-zero pivot rows in row-echelon form and is invariant under invertible row/col operations.",
+      "cppNotes": "Don't increment pivot row when a column has no non-zero pivot above eps; continue to the next column."
+    },
+    {
+      "id": "algebra/factorial-divisors",
+      "title": "Finding Power of Factorial Divisor",
+      "category": "Combinatorics",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/algebra/factorial-divisors.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "algebra/sieve-of-eratosthenes"
+      ],
+      "complexity": "O(log_p n)",
+      "invariant": "Legendre's formula counts exponent of prime p in n! as sum_{j >= 1} floor(n / p^j).",
+      "cppNotes": "For composite k, factor k = prod p_i^e_i and take min_i floor(v_{p_i}(n!) / e_i)."
+    },
+    {
+      "id": "combinatorics/binomial-coefficients",
+      "title": "Binomial Coefficients",
+      "category": "Combinatorics",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(n) precomp / O(1) query",
+      "invariant": "C(n, k) counts k-subsets via Pascal's identity C(n, k) = C(n-1, k-1) + C(n-1, k) or n! / (k!(n-k)!).",
+      "cppNotes": "For large n modulo prime p < n, use Lucas' theorem; for small k, compute prod_{i=1}^k (n-k+i)/i."
+    },
+    {
+      "id": "combinatorics/catalan-numbers",
+      "title": "Catalan Numbers",
+      "category": "Combinatorics",
+      "subcategory": "Fundamentals",
+      "url": "https://cp-algorithms.com/combinatorics/catalan-numbers.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "combinatorics/binomial-coefficients",
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(n)",
+      "invariant": "C_n = C(2n, n) / (n + 1) counts non-crossing Dyck paths via Andre's reflection principle.",
+      "cppNotes": "Compute (2n)! / (n! * (n+1)!) mod p using precomputed factorials and modular inverses."
+    },
+    {
+      "id": "combinatorics/inclusion-exclusion",
+      "title": "The Inclusion-Exclusion Principle",
+      "category": "Combinatorics",
+      "subcategory": "Techniques",
+      "url": "https://cp-algorithms.com/combinatorics/inclusion-exclusion.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(2^k)",
+      "invariant": "|U A_i| alternates + and - over subset intersections, canceling overcounts exactly once per element.",
+      "cppNotes": "Pair with Mobius inversion mu(d) or SOS DP when property count k is large or structured by divisors."
+    },
+    {
+      "id": "combinatorics/burnside",
+      "title": "Burnside's lemma / Pólya enumeration theorem",
+      "category": "Combinatorics",
+      "subcategory": "Techniques",
+      "url": "https://cp-algorithms.com/combinatorics/burnside.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "combinatorics/binomial-coefficients",
+        "algebra/phi-function",
+        "algebra/euclid-algorithm"
+      ],
+      "complexity": "O(|G| * poly)",
+      "invariant": "Burnside's lemma counts distinct orbits under symmetry group G as the average number of configurations fixed by each g in G.",
+      "cppNotes": "Decompose each permutation g into disjoint cycles: a coloring is fixed iff every cycle is monochromatic."
+    },
+    {
+      "id": "combinatorics/stars_and_bars",
+      "title": "Stars and bars",
+      "category": "Combinatorics",
+      "subcategory": "Techniques",
+      "url": "https://cp-algorithms.com/combinatorics/stars_and_bars.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "combinatorics/binomial-coefficients"
+      ],
+      "complexity": "O(1) with C(n, k)",
+      "invariant": "Non-negative integer solutions to x1 + ... + xk = n correspond bijectively to placing k-1 dividers among n+k-1 slots.",
+      "cppNotes": "For positive solutions x_i >= 1, substitute y_i = x_i - 1 -> C(n - 1, k - 1); check n < k edge cases."
+    },
+    {
+      "id": "combinatorics/generating_combinations",
+      "title": "Generating all K-combinations",
+      "category": "Combinatorics",
+      "subcategory": "Techniques",
+      "url": "https://cp-algorithms.com/combinatorics/generating_combinations.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "combinatorics/binomial-coefficients",
+        "algebra/gray-code"
+      ],
+      "complexity": "O(C(n, k) * k)",
+      "invariant": "Incrementing the rightmost non-maximal index and resetting trailing indices visits all k-subsets in lexicographic order.",
+      "cppNotes": "Alternatively, Gosper's hack iterates k-bit submasks via c = x & -x; r = x + c; next = (((r ^ x) >> 2) / c) | r."
+    },
+    {
+      "id": "combinatorics/bishops-on-chessboard",
+      "title": "Placing Bishops on a Chessboard",
+      "category": "Combinatorics",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/combinatorics/bishops-on-chessboard.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "dynamic_programming/intro-to-dp",
+        "combinatorics/binomial-coefficients"
+      ],
+      "complexity": "O(n^2)",
+      "invariant": "Rotating the board 45 degrees separates black and white diagonals into independent orthogonal-like rows of varying widths.",
+      "cppNotes": "Sort diagonal widths in non-decreasing order so dp[i][j] simply multiplies available (len_i - j + 1) choices."
+    },
+    {
+      "id": "combinatorics/bracket_sequences",
+      "title": "Balanced bracket sequences",
+      "category": "Combinatorics",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/combinatorics/bracket_sequences.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "combinatorics/catalan-numbers",
+        "combinatorics/binomial-coefficients"
+      ],
+      "complexity": "O(n)",
+      "invariant": "Valid bracket prefixes stay non-negative and end at 0; lexicographic k-th sequence uses Catalan/suffix DP counts.",
+      "cppNotes": "Beware 64-bit overflow in DP count tables when finding the k-th bracket sequence for n > 33; clamp at INF."
+    },
+    {
+      "id": "combinatorics/counting_labeled_graphs",
+      "title": "Counting labeled graphs",
+      "category": "Combinatorics",
+      "subcategory": "Tasks",
+      "url": "https://cp-algorithms.com/combinatorics/counting_labeled_graphs.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "combinatorics/binomial-coefficients",
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(n^2)",
+      "invariant": "Complement counting subtracts disconnected graphs grouped by the connected component of vertex 1: C(n-1, k-1)*C_k*2^((n-k choose 2)).",
+      "cppNotes": "Precompute 2^(k*(k-1)/2) mod M and C(n, k) table; generalizes to k-component labeled graphs in O(n^2 * k)."
+    },
+    {
+      "id": "num_methods/binary_search",
+      "title": "Binary Search",
+      "category": "Numerical Methods",
+      "subcategory": "Search",
+      "url": "https://cp-algorithms.com/num_methods/binary_search.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(log n)",
+      "invariant": "Maintain monotonic predicate invariant P(lo) = false, P(hi) = true so shrinking [lo, hi] converges to the exact boundary.",
+      "cppNotes": "For continuous binary search, run a fixed 80-100 iterations instead of while(hi - lo > eps) to avoid floating-point stalls."
+    },
+    {
+      "id": "num_methods/ternary_search",
+      "title": "Ternary Search",
+      "category": "Numerical Methods",
+      "subcategory": "Search",
+      "url": "https://cp-algorithms.com/num_methods/ternary_search.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "num_methods/binary_search"
+      ],
+      "complexity": "O(log n)",
+      "invariant": "For strictly unimodal f on [l, r], comparing f(m1) vs f(m2) at thirds eliminates one outer third containing no extremum.",
+      "cppNotes": "On integers, stop when r - l <= 3 and scan the small range linearly; watch flat plateaus where unimodality breaks."
+    },
+    {
+      "id": "num_methods/roots_newton",
+      "title": "Newton's method for finding roots",
+      "category": "Numerical Methods",
+      "subcategory": "Search",
+      "url": "https://cp-algorithms.com/num_methods/roots_newton.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "num_methods/binary_search"
+      ],
+      "complexity": "Quadratic local convergence",
+      "invariant": "Iterating x_{n+1} = x_n - f(x_n) / f'(x_n) steps to the root of the local tangent line, doubling correct digits near simple roots.",
+      "cppNotes": "For integer floor(sqrt(n)), use x = (x + n / x) / 2 starting above sqrt(n) and stop once x_next >= x."
+    },
+    {
+      "id": "num_methods/simulated_annealing",
+      "title": "Simulated Annealing",
+      "category": "Numerical Methods",
+      "subcategory": "Search",
+      "url": "https://cp-algorithms.com/num_methods/simulated_annealing.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "Heuristic",
+      "invariant": "Accept worse neighbor states with probability exp(-dE / T) while cooling T so search escapes local optima early and settles late.",
+      "cppNotes": "Use a time-budget loop (clock() / chrono) rather than fixed iterations; tune initial temperature to typical delta-energy."
+    },
+    {
+      "id": "num_methods/simpson-integration",
+      "title": "Integration by Simpson's formula",
+      "category": "Numerical Methods",
+      "subcategory": "Integration",
+      "url": "https://cp-algorithms.com/num_methods/simpson-integration.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "num_methods/binary_search"
+      ],
+      "complexity": "O(n) / adaptive",
+      "invariant": "Approximating f(x) on [a, b] by a quadratic interpolant yields exact integration for degree <= 3 polynomials.",
+      "cppNotes": "Adaptive Simpson recursively splits [a, b] when |S(a,m) + S(m,b) - S(a,b)| > 15 * eps."
+    },
+    {
+      "id": "geometry/basic-geometry",
+      "title": "Basic Geometry",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/basic-geometry.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(1)",
+      "invariant": "Dot product (a . b) encodes projection/angles while 2D cross product (a x b) encodes signed area and orientation.",
+      "cppNotes": "Keep coordinates in long long (int64) whenever inputs are integers to avoid floating-point precision loss."
+    },
+    {
+      "id": "geometry/segment-to-line",
+      "title": "Finding the equation of a line for a segment",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/segment-to-line.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "geometry/basic-geometry",
+        "algebra/euclid-algorithm"
+      ],
+      "complexity": "O(1)",
+      "invariant": "Segment PQ defines ax + by + c = 0 with normal (y1 - y2, x2 - x1) and c = -a*x1 - b*y1.",
+      "cppNotes": "Normalize (a, b, c) by gcd(|a|, gcd(|b|, |c|)) and canonical sign when hashing lines into a set/map."
+    },
+    {
+      "id": "geometry/lines-intersection",
+      "title": "Intersection Point of Lines",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/lines-intersection.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "geometry/segment-to-line"
+      ],
+      "complexity": "O(1)",
+      "invariant": "Two lines a1*x + b1*y + c1 = 0 and a2*x + b2*y + c2 = 0 intersect uniquely iff determinant a1*b2 - a2*b1 != 0.",
+      "cppNotes": "Cast determinant products to double or __int128 when coefficients exceed 10^9."
+    },
+    {
+      "id": "geometry/check-segments-intersection",
+      "title": "Check if two segments intersect",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/check-segments-intersection.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "geometry/basic-geometry"
+      ],
+      "complexity": "O(1)",
+      "invariant": "Segments AB and CD intersect iff bounding boxes overlap AND orientation signs straddle on both segments.",
+      "cppNotes": "Use sgn(cross(...)) in {-1, 0, +1} instead of multiplying raw cross products, which easily overflows 64-bit ints."
+    },
+    {
+      "id": "geometry/segments-intersection",
+      "title": "Intersection of Segments",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/segments-intersection.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/lines-intersection",
+        "geometry/check-segments-intersection"
+      ],
+      "complexity": "O(1)",
+      "invariant": "General segment intersection returns either a unique point (non-parallel) or overlapping subsegment (collinear).",
+      "cppNotes": "Sort endpoints lexicographically first so collinear overlap simplifies to [max(a, c), min(b, d)]."
+    },
+    {
+      "id": "geometry/circle-line-intersection",
+      "title": "Circle-Line Intersection",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/circle-line-intersection.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "geometry/segment-to-line"
+      ],
+      "complexity": "O(1)",
+      "invariant": "Translate circle center to origin, project onto the line, and offset along unit direction by sqrt(r^2 - d^2).",
+      "cppNotes": "Compare d^2 vs r^2 with eps tolerance so tangent points (d^2 == r^2) don't yield NaN from negative sqrt."
+    },
+    {
+      "id": "geometry/circle-circle-intersection",
+      "title": "Circle-Circle Intersection",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/circle-circle-intersection.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/circle-line-intersection"
+      ],
+      "complexity": "O(1)",
+      "invariant": "Subtracting two circle equations eliminates x^2 + y^2, reducing circle-circle intersection to circle-line intersection.",
+      "cppNotes": "Handle concentric circles (dx == 0 && dy == 0) separately before dividing by center distance."
+    },
+    {
+      "id": "geometry/tangents-to-two-circles",
+      "title": "Common tangents to two circles",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/tangents-to-two-circles.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/circle-line-intersection"
+      ],
+      "complexity": "O(1)",
+      "invariant": "Common tangents reduce to finding tangents from the origin to circles of radii |r1 - r2| (external) and r1 + r2 (internal).",
+      "cppNotes": "Watch degenerate cases: identical circles (infinite tangents) or one circle strictly inside another (0 tangents)."
+    },
+    {
+      "id": "geometry/length-of-segments-union",
+      "title": "Length of the union of segments",
+      "category": "Geometry",
+      "subcategory": "Elementary operations",
+      "url": "https://cp-algorithms.com/geometry/length-of-segments-union.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "geometry/basic-geometry"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Klee's sweep sorts 1D endpoints (+1 start, -1 end) and sums gap lengths whenever active interval count > 0.",
+      "cppNotes": "Sort ties carefully or accumulate count at identical coordinates before adding segment length."
+    },
+    {
+      "id": "geometry/oriented-triangle-area",
+      "title": "Oriented area of a triangle",
+      "category": "Geometry",
+      "subcategory": "Polygons",
+      "url": "https://cp-algorithms.com/geometry/oriented-triangle-area.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "geometry/basic-geometry"
+      ],
+      "complexity": "O(1)",
+      "invariant": "Signed area of triangle ABC equals 0.5 * ((B - A) x (C - A)); its sign indicates CCW (+) vs CW (-) turn.",
+      "cppNotes": "Return doubled signed area (long long) whenever comparing areas to stay completely integer-exact."
+    },
+    {
+      "id": "geometry/area-of-simple-polygon",
+      "title": "Area of simple polygon",
+      "category": "Geometry",
+      "subcategory": "Polygons",
+      "url": "https://cp-algorithms.com/geometry/area-of-simple-polygon.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "geometry/oriented-triangle-area"
+      ],
+      "complexity": "O(n)",
+      "invariant": "Shoelace formula sums signed triangle areas from origin across all directed edges; interior signs cancel non-interior overlap.",
+      "cppNotes": "Compute doubled integer sum sum(p[i].x * p[i+1].y - p[i+1].x * p[i].y) and divide by 2.0 only at output."
+    },
+    {
+      "id": "geometry/point-in-convex-polygon",
+      "title": "Check if points belong to the convex polygon in O(log N)",
+      "category": "Geometry",
+      "subcategory": "Polygons",
+      "url": "https://cp-algorithms.com/geometry/point-in-convex-polygon.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/oriented-triangle-area",
+        "num_methods/binary_search"
+      ],
+      "complexity": "O(log n)",
+      "invariant": "Fixing vertex p[0] partitions a CCW convex polygon into angular wedges where binary search finds the enclosing triangle.",
+      "cppNotes": "Check collinear boundary edges p[0]-p[1] and p[0]-p[n-1] first; ensure polygon has no 3 collinear vertices."
+    },
+    {
+      "id": "geometry/minkowski",
+      "title": "Minkowski sum of convex polygons",
+      "category": "Geometry",
+      "subcategory": "Polygons",
+      "url": "https://cp-algorithms.com/geometry/minkowski.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/oriented-triangle-area"
+      ],
+      "complexity": "O(n + m)",
+      "invariant": "Minkowski sum of two convex polygons merges their CCW edge vectors sorted by polar angle into a single convex hull.",
+      "cppNotes": "Normalize both polygons to start at their lowest-leftmost vertex; handle collinear merged edges cleanly."
+    },
+    {
+      "id": "geometry/picks-theorem",
+      "title": "Pick's Theorem - area of lattice polygons",
+      "category": "Geometry",
+      "subcategory": "Polygons",
+      "url": "https://cp-algorithms.com/geometry/picks-theorem.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/area-of-simple-polygon",
+        "algebra/euclid-algorithm"
+      ],
+      "complexity": "O(n log M)",
+      "invariant": "For any simple lattice polygon, Area = I + B/2 - 1, where boundary lattice count on edge (dx, dy) is gcd(|dx|, |dy|).",
+      "cppNotes": "Compute 2*Area via Shoelace so I = (2*Area - B + 2) / 2 stays pure integer arithmetic."
+    },
+    {
+      "id": "geometry/lattice-points",
+      "title": "Lattice points of non-lattice polygon",
+      "category": "Geometry",
+      "subcategory": "Polygons",
+      "url": "https://cp-algorithms.com/geometry/lattice-points.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/continued-fractions",
+        "geometry/segment-to-line"
+      ],
+      "complexity": "O(log M)",
+      "invariant": "Floor-sum identity count(ax + by <= c) reduces recursively via Euclidean division just like gcd.",
+      "cppNotes": "Works for rational lines and non-lattice polygons in O(log(denom)); watch negative slopes and rounding signs."
+    },
+    {
+      "id": "geometry/convex-hull",
+      "title": "Convex hull construction",
+      "category": "Geometry",
+      "subcategory": "Convex hull",
+      "url": "https://cp-algorithms.com/geometry/convex-hull.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "geometry/oriented-triangle-area"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Andrew's monotone chain sorts points by (x, y) and builds lower/upper hulls popping non-CCW right turns.",
+      "cppNotes": "Use cross <= 0 to discard collinear points on hull edges (or < 0 to keep them); deduplicate identical input points first."
+    },
+    {
+      "id": "geometry/convex_hull_trick",
+      "title": "Convex hull trick and Li Chao tree",
+      "category": "Geometry",
+      "subcategory": "Convex hull",
+      "url": "https://cp-algorithms.com/geometry/convex_hull_trick.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "geometry/convex-hull",
+        "data_structures/segment_tree",
+        "num_methods/binary_search"
+      ],
+      "complexity": "O(log n) per query",
+      "invariant": "Lower envelope of lines forms a convex hull of slopes; Li Chao tree stores dominant line per segment midpoint.",
+      "cppNotes": "Li Chao tree requires zero monotonicity assumptions on slopes or query x and fits cleanly in ~25 lines of C++."
+    },
+    {
+      "id": "geometry/intersecting_segments",
+      "title": "Search for a pair of intersecting segments",
+      "category": "Geometry",
+      "subcategory": "Sweep-line",
+      "url": "https://cp-algorithms.com/geometry/intersecting_segments.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/check-segments-intersection"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Sweep-line maintains active segments sorted by y at current x; any intersecting pair must become adjacent in the set.",
+      "cppNotes": "Vertical segments and shared endpoints need tie-breaking in the event queue and set comparator."
+    },
+    {
+      "id": "geometry/planar",
+      "title": "Finding faces of a planar graph",
+      "category": "Geometry",
+      "subcategory": "Planar graphs",
+      "url": "https://cp-algorithms.com/geometry/planar.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "geometry/oriented-triangle-area",
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V log V)",
+      "invariant": "Sort incident half-edges around every vertex by polar angle; walking next(e) = rev(e).prev traces every bounded face.",
+      "cppNotes": "Identify the unbounded outer face as the single cycle with negative (CW) signed shoelace area."
+    },
+    {
+      "id": "geometry/point-location",
+      "title": "Point location in O(log N)",
+      "category": "Geometry",
+      "subcategory": "Planar graphs",
+      "url": "https://cp-algorithms.com/geometry/point-location.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "geometry/planar",
+        "geometry/segment-to-line"
+      ],
+      "complexity": "O((V+Q) log V)",
+      "invariant": "Vertical slab sweep-line maintains non-crossing segments in a balanced tree (or persistent treap) for O(log V) point queries.",
+      "cppNotes": "For static convex subdivisions, simple polar-sorted binary search around an interior point is much shorter."
+    },
+    {
+      "id": "geometry/nearest_points",
+      "title": "Finding the nearest pair of points",
+      "category": "Geometry",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/geometry/nearest_points.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/basic-geometry",
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Divide-and-conquer merges halves by y-coordinate; each point in the 2d-wide center strip checks <= 7 neighbors.",
+      "cppNotes": "Sort by x once before recursion and merge y-sorted arrays in O(n) inside recursion (avoid O(n log^2 n))."
+    },
+    {
+      "id": "geometry/delaunay",
+      "title": "Delaunay triangulation and Voronoi diagram",
+      "category": "Geometry",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/geometry/delaunay.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "geometry/convex-hull",
+        "geometry/circle-line-intersection"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "3D parabolic lifting (x, y, x^2+y^2) lower convex hull, or randomized incremental/D&C with quad-edge, enforces empty circumcircles.",
+      "cppNotes": "Use __int128 for the 4x4 in-circle determinant test when integer coordinates are up to 10^4-10^5."
+    },
+    {
+      "id": "geometry/vertical_decomposition",
+      "title": "Vertical decomposition",
+      "category": "Geometry",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/geometry/vertical_decomposition.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "geometry/intersecting_segments",
+        "geometry/planar"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Shooting vertical rays up and down from each segment endpoint/intersection decomposes the plane into trapezoids.",
+      "cppNotes": "Carefully handle collinear vertical rays and shared vertices via symbolic x-perturbation."
+    },
+    {
+      "id": "geometry/halfplane-intersection",
+      "title": "Half-plane intersection - S&I Algorithm in O(N log N)",
+      "category": "Geometry",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/geometry/halfplane-intersection.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "geometry/lines-intersection",
+        "geometry/convex-hull"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Sort half-planes by polar angle and maintain a deque of active half-planes, popping ends whose intersection falls outside the new half-plane.",
+      "cppNotes": "Check deque front/back wraparound at the end; add a huge bounding box if unbounded intersections are possible."
+    },
+    {
+      "id": "geometry/manhattan-distance",
+      "title": "Manhattan Distance",
+      "category": "Geometry",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/geometry/manhattan-distance.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(n)",
+      "invariant": "Rotating coordinates by 45 degrees (x+y, x-y) transforms Manhattan L1 balls into axis-aligned Chebyshev L_inf squares.",
+      "cppNotes": "Max Manhattan distance among N points simplifies to max(max(x+y)-min(x+y), max(x-y)-min(x-y)) in O(N)."
+    },
+    {
+      "id": "geometry/enclosing-circle",
+      "title": "Minimum Enclosing Circle",
+      "category": "Geometry",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/geometry/enclosing-circle.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "geometry/circle-line-intersection",
+        "geometry/basic-geometry"
+      ],
+      "complexity": "O(n) expected",
+      "invariant": "Welzl's randomized incremental algorithm shrinks the unique MEC boundary of <= 3 points in O(n) expected time.",
+      "cppNotes": "Always std::shuffle input points with mt19937 before running Welzl's 3-nested-loop incremental version."
+    },
+    {
+      "id": "graph/breadth-first-search",
+      "title": "Breadth First Search",
+      "category": "Graphs",
+      "subcategory": "Graph traversal",
+      "url": "https://cp-algorithms.com/graph/breadth-first-search.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(V + E)",
+      "invariant": "FIFO queue explores vertices in non-decreasing hop distance, guaranteeing shortest paths on unweighted graphs.",
+      "cppNotes": "Mark visited when pushing to the queue (not when popping) to prevent duplicate enqueues."
+    },
+    {
+      "id": "graph/depth-first-search",
+      "title": "Depth First Search",
+      "category": "Graphs",
+      "subcategory": "Graph traversal",
+      "url": "https://cp-algorithms.com/graph/depth-first-search.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(V + E)",
+      "invariant": "Recursion stack induces a DFS tree with tin/tout intervals where u is ancestor of v iff tin[u] <= tin[v] <= tout[u].",
+      "cppNotes": "Watch recursion depth on paths of length 10^5-10^6; switch to iterative stack if stack limit is 8MB."
+    },
+    {
+      "id": "graph/search-for-connected-components",
+      "title": "Finding Connected Components",
+      "category": "Graphs",
+      "subcategory": "Connected components, bridges, articulations points",
+      "url": "https://cp-algorithms.com/graph/search-for-connected-components.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search",
+        "graph/breadth-first-search"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Each BFS/DFS from an unvisited vertex visits its entire maximal connected component exactly once.",
+      "cppNotes": "Store component ID comp[v] directly during traversal or use DSU if edges arrive dynamically."
+    },
+    {
+      "id": "graph/bridge-searching",
+      "title": "Finding Bridges in O(N+M)",
+      "category": "Graphs",
+      "subcategory": "Connected components, bridges, articulations points",
+      "url": "https://cp-algorithms.com/graph/bridge-searching.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Tree edge (u, v) is a bridge iff low[v] > tin[u], meaning no back-edge from v's subtree reaches u or above.",
+      "cppNotes": "Pass parent edge ID (not parent vertex!) so parallel multi-edges are not falsely treated as a single tree edge."
+    },
+    {
+      "id": "graph/bridge-searching-online",
+      "title": "Finding Bridges Online",
+      "category": "Graphs",
+      "subcategory": "Connected components, bridges, articulations points",
+      "url": "https://cp-algorithms.com/graph/bridge-searching-online.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/bridge-searching",
+        "data_structures/disjoint_set_union",
+        "graph/lca"
+      ],
+      "complexity": "O((V+Q) log V)",
+      "invariant": "Maintain 2-edge-connected components and spanning-tree components via two DSUs; adding a cycle edge compresses the LCA path.",
+      "cppNotes": "Re-root the smaller tree when merging two distinct trees (small-to-large) to keep total work O(V log V)."
+    },
+    {
+      "id": "graph/cutpoints",
+      "title": "Finding Articulation Points in O(N+M)",
+      "category": "Graphs",
+      "subcategory": "Connected components, bridges, articulations points",
+      "url": "https://cp-algorithms.com/graph/cutpoints.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Non-root u is an articulation point iff some child v has low[v] >= tin[u]; root is a cutpoint iff it has >= 2 DFS children.",
+      "cppNotes": "A single vertex u may trigger low[v] >= tin[u] for multiple children, so use an is_cutpoint[u] boolean set rather than pushing duplicates."
+    },
+    {
+      "id": "graph/strongly-connected-components",
+      "title": "Strongly Connected Components and Condensation Graph",
+      "category": "Graphs",
+      "subcategory": "Connected components, bridges, articulations points",
+      "url": "https://cp-algorithms.com/graph/strongly-connected-components.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search",
+        "graph/topological-sort"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Kosaraju / Tarjan collapses each mutually reachable SCC into a single node, yielding an acyclic condensation DAG.",
+      "cppNotes": "Kosaraju emits SCCs directly in topological order of the condensation DAG, convenient for immediate DP on SCCs."
+    },
+    {
+      "id": "graph/strong-orientation",
+      "title": "Strong Orientation",
+      "category": "Graphs",
+      "subcategory": "Connected components, bridges, articulations points",
+      "url": "https://cp-algorithms.com/graph/strong-orientation.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "graph/bridge-searching",
+        "graph/strongly-connected-components"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Orienting DFS tree edges downward and back-edges upward makes every 2-edge-connected component strongly connected.",
+      "cppNotes": "Bridges cannot belong to any directed cycle, so the minimum number of SCCs equals 1 + number of bridges."
+    },
+    {
+      "id": "graph/dijkstra",
+      "title": "Dijkstra - finding shortest paths from given vertex",
+      "category": "Graphs",
+      "subcategory": "Single-source shortest paths",
+      "url": "https://cp-algorithms.com/graph/dijkstra.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/breadth-first-search"
+      ],
+      "complexity": "O(V^2 + E)",
+      "invariant": "With non-negative edge weights, the unvisited vertex with smallest tentative distance already has its final shortest distance.",
+      "cppNotes": "Use the O(V^2) dense scan instead of priority_queue when E ~ V^2 (dense graphs)."
+    },
+    {
+      "id": "graph/dijkstra_sparse",
+      "title": "Dijkstra on sparse graphs",
+      "category": "Graphs",
+      "subcategory": "Single-source shortest paths",
+      "url": "https://cp-algorithms.com/graph/dijkstra_sparse.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "graph/dijkstra"
+      ],
+      "complexity": "O((V + E) log V)",
+      "invariant": "Min-heap extracts the globally closest unsettled vertex in O(log V); stale heap entries satisfy d > dist[v] and are skipped.",
+      "cppNotes": "Use priority_queue<pair<ll,int>, vector<...>, greater<>> and ALWAYS check if (d != dist[v]) continue."
+    },
+    {
+      "id": "graph/bellman_ford",
+      "title": "Bellman-Ford - finding shortest paths with negative weights",
+      "category": "Graphs",
+      "subcategory": "Single-source shortest paths",
+      "url": "https://cp-algorithms.com/graph/bellman_ford.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/breadth-first-search",
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(V * E)",
+      "invariant": "After k relaxation phases over all edges, dist[v] is optimal among all paths of <= k edges.",
+      "cppNotes": "Check dist[u] < INF before relaxing (u, v) so INF + negative_weight doesn't falsely lower unreachable nodes."
+    },
+    {
+      "id": "graph/01_bfs",
+      "title": "0-1 BFS",
+      "category": "Graphs",
+      "subcategory": "Single-source shortest paths",
+      "url": "https://cp-algorithms.com/graph/01_bfs.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/breadth-first-search",
+        "data_structures/stack_queue_modification"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "0-weight edges push to deque front while 1-weight edges push to back, keeping the deque sorted by distance.",
+      "cppNotes": "Generalizes to Dial's algorithm (0..K small integer weights) using K+1 circular buckets."
+    },
+    {
+      "id": "graph/desopo_pape",
+      "title": "D´Esopo-Pape algorithm",
+      "category": "Graphs",
+      "subcategory": "Single-source shortest paths",
+      "url": "https://cp-algorithms.com/graph/desopo_pape.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "graph/bellman_ford",
+        "graph/01_bfs"
+      ],
+      "complexity": "Exponential worst-case, fast avg",
+      "invariant": "Vertices relaxed for the first time go to deque back, while previously settled vertices re-enter at deque front.",
+      "cppNotes": "Great heuristic on planar/road graphs, but avoid against adversarial tests (use SPFA-avoidant Dijkstra when possible)."
+    },
+    {
+      "id": "graph/all-pair-shortest-path-floyd-warshall",
+      "title": "Floyd-Warshall - finding all shortest paths",
+      "category": "Graphs",
+      "subcategory": "All-pairs shortest paths",
+      "url": "https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "dynamic_programming/intro-to-dp"
+      ],
+      "complexity": "O(V^3)",
+      "invariant": "Phase k transitions dp[i][j] = min(dp[i][j], dp[i][k] + dp[k][j]), considering intermediate vertices {1..k}.",
+      "cppNotes": "Loop order MUST be k outer, then i, then j; guard against INF + negative overflow."
+    },
+    {
+      "id": "graph/fixed_length_paths",
+      "title": "Number of paths of fixed length / Shortest paths of fixed length",
+      "category": "Graphs",
+      "subcategory": "All-pairs shortest paths",
+      "url": "https://cp-algorithms.com/graph/fixed_length_paths.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "algebra/binary-exp",
+        "graph/all-pair-shortest-path-floyd-warshall"
+      ],
+      "complexity": "O(V^3 log k)",
+      "invariant": "Adjacency matrix power A^k counts walks of length k; replacing (+, *) with (min, +) computes k-edge shortest paths.",
+      "cppNotes": "(min, +) matrix multiplication is associative, so binary exponentiation works identically to standard matrices."
+    },
+    {
+      "id": "graph/mst_prim",
+      "title": "Minimum Spanning Tree - Prim's Algorithm",
+      "category": "Graphs",
+      "subcategory": "Spanning trees",
+      "url": "https://cp-algorithms.com/graph/mst_prim.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "graph/dijkstra"
+      ],
+      "complexity": "O(V^2) or O(E log V)",
+      "invariant": "Safe-edge cut property: the minimum-weight edge crossing from the current MST component to outside is always in an MST.",
+      "cppNotes": "Dense O(V^2) Prim beats Kruskal when E ~ V^2 (e.g., complete Euclidean graphs in geometry)."
+    },
+    {
+      "id": "graph/mst_kruskal",
+      "title": "Minimum Spanning Tree - Kruskal",
+      "category": "Graphs",
+      "subcategory": "Spanning trees",
+      "url": "https://cp-algorithms.com/graph/mst_kruskal.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/search-for-connected-components"
+      ],
+      "complexity": "O(E log E)",
+      "invariant": "Scanning edges in non-decreasing weight order and adding any edge joining two distinct components builds an MST.",
+      "cppNotes": "Sorting edges dominates time; check connected_components == 1 if graph might be disconnected."
+    },
+    {
+      "id": "graph/mst_kruskal_with_dsu",
+      "title": "Minimum Spanning Tree - Kruskal with Disjoint Set Union",
+      "category": "Graphs",
+      "subcategory": "Spanning trees",
+      "url": "https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "graph/mst_kruskal",
+        "data_structures/disjoint_set_union"
+      ],
+      "complexity": "O(E log V)",
+      "invariant": "DSU maintains component connectivity in O(alpha(V)) per edge test, turning Kruskal into O(E log E) total.",
+      "cppNotes": "Remember Kruskal reconstruction tree (DSU tree) converts min-max path edge queries into simple LCA queries!"
+    },
+    {
+      "id": "graph/second_best_mst",
+      "title": "Second best Minimum Spanning Tree - Using Kruskal and Lowest Common Ancestor",
+      "category": "Graphs",
+      "subcategory": "Spanning trees",
+      "url": "https://cp-algorithms.com/graph/second_best_mst.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/mst_kruskal_with_dsu",
+        "graph/lca_binary_lifting"
+      ],
+      "complexity": "O((V+E) log V)",
+      "invariant": "Every second-best MST differs from an optimal MST by replacing the heaviest edge on the cycle created by adding one non-MST edge.",
+      "cppNotes": "Track both largest and strictly-second-largest edge weights on binary lifting jumps to handle equal weights for strictly second-best."
+    },
+    {
+      "id": "graph/kirchhoff-theorem",
+      "title": "Kirchhoff Theorem",
+      "category": "Graphs",
+      "subcategory": "Spanning trees",
+      "url": "https://cp-algorithms.com/graph/kirchhoff-theorem.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "linear_algebra/determinant-gauss",
+        "graph/search-for-connected-components"
+      ],
+      "complexity": "O(V^3)",
+      "invariant": "Number of spanning trees equals any cofactor of the graph Laplacian matrix L = D - A.",
+      "cppNotes": "Delete row 0 and column 0 of L and compute its determinant modulo p via Gaussian elimination."
+    },
+    {
+      "id": "graph/pruefer_code",
+      "title": "Prüfer code",
+      "category": "Graphs",
+      "subcategory": "Spanning trees",
+      "url": "https://cp-algorithms.com/graph/pruefer_code.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "combinatorics/binomial-coefficients",
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V)",
+      "invariant": "Repeatedly removing the smallest leaf and recording its neighbor bijects labeled trees on n vertices with sequences in [1..n]^(n-2).",
+      "cppNotes": "Linear-time encoding/decoding uses a moving pointer for the smallest leaf instead of a priority_queue."
+    },
+    {
+      "id": "graph/finding-cycle",
+      "title": "Checking a graph for acyclicity and finding a cycle in O(M)",
+      "category": "Graphs",
+      "subcategory": "Cycles",
+      "url": "https://cp-algorithms.com/graph/finding-cycle.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "In directed graphs, a back-edge to a currently active (gray, state=1) vertex witnesses a cycle; in undirected, any non-parent visited edge.",
+      "cppNotes": "Track color[v] in {0, 1, 2} for directed graphs; check v != parent for undirected graphs."
+    },
+    {
+      "id": "graph/finding-negative-cycle-in-graph",
+      "title": "Finding a Negative Cycle in the Graph",
+      "category": "Graphs",
+      "subcategory": "Cycles",
+      "url": "https://cp-algorithms.com/graph/finding-negative-cycle-in-graph.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "graph/bellman_ford"
+      ],
+      "complexity": "O(V * E)",
+      "invariant": "If the V-th Bellman-Ford relaxation still improves some dist[v], stepping back parent V times guarantees landing inside a negative cycle.",
+      "cppNotes": "Initialize all dist[i] = 0 (not INF!) to detect negative cycles in ANY connected component, even unreachable from vertex 0."
+    },
+    {
+      "id": "graph/euler_path",
+      "title": "Eulerian Path",
+      "category": "Graphs",
+      "subcategory": "Cycles",
+      "url": "https://cp-algorithms.com/graph/euler_path.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "graph/depth-first-search",
+        "graph/search-for-connected-components"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Hierholzer's algorithm appends vertices on backtrack after exhausting all unused edges, splicing closed sub-cycles cleanly.",
+      "cppNotes": "Verify degree parity (0 or 2 odd vertices / in==out) and single non-isolated component; advance adj[u] index in-place for O(V+E)."
+    },
+    {
+      "id": "graph/lca",
+      "title": "Lowest Common Ancestor",
+      "category": "Graphs",
+      "subcategory": "Lowest common ancestor",
+      "url": "https://cp-algorithms.com/graph/lca.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search",
+        "data_structures/sparse-table"
+      ],
+      "complexity": "O(n log n) build, O(1) query",
+      "invariant": "Euler tour records depth[v] at every visit; LCA(u, v) is the minimum-depth vertex in the Euler subarray [first[u], first[v]].",
+      "cppNotes": "Pair Euler tour with a Sparse Table for O(1) queries; tour length is 2N - 1 (don't under-allocate!)."
+    },
+    {
+      "id": "graph/lca_binary_lifting",
+      "title": "Lowest Common Ancestor - Binary Lifting",
+      "category": "Graphs",
+      "subcategory": "Lowest common ancestor",
+      "url": "https://cp-algorithms.com/graph/lca_binary_lifting.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "graph/lca",
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(n log n) build, O(log n) query",
+      "invariant": "up[v][k] stores the 2^k-th ancestor of v; checking ancestor(u, v) via tin/tout avoids separate depth alignment for one branch.",
+      "cppNotes": "Root's up[root][k] = root avoids out-of-bounds checks; easily augments with path max/sum/gcd."
+    },
+    {
+      "id": "graph/lca_farachcoltonbender",
+      "title": "Lowest Common Ancestor - Farach-Colton and Bender algorithm",
+      "category": "Graphs",
+      "subcategory": "Lowest common ancestor",
+      "url": "https://cp-algorithms.com/graph/lca_farachcoltonbender.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/lca",
+        "data_structures/sparse-table",
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(n) build, O(1) query",
+      "invariant": "Adjacent Euler-tour depths differ by +-1, so blocks of size 0.5*log2(n) yield only O(sqrt(n)) distinct +-1 bitmask patterns.",
+      "cppNotes": "Use a single Sparse Table over block minima plus precomputed in-block offset table indexed by mask."
+    },
+    {
+      "id": "graph/rmq_linear",
+      "title": "Solve RMQ by finding LCA",
+      "category": "Graphs",
+      "subcategory": "Lowest common ancestor",
+      "url": "https://cp-algorithms.com/graph/rmq_linear.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/lca_farachcoltonbender",
+        "data_structures/stack_queue_modification"
+      ],
+      "complexity": "O(n) build, O(1) query",
+      "invariant": "RMQ on an array reduces in O(n) to LCA on its Cartesian tree (built via monotonic stack) solved by Farach-Colton-Bender.",
+      "cppNotes": "Mostly theoretical in contests; Sparse Table is far simpler for O(1) RMQ unless N log N memory is prohibited."
+    },
+    {
+      "id": "graph/lca_tarjan",
+      "title": "Lowest Common Ancestor - Tarjan's off-line algorithm",
+      "category": "Graphs",
+      "subcategory": "Lowest common ancestor",
+      "url": "https://cp-algorithms.com/graph/lca_tarjan.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "graph/depth-first-search",
+        "data_structures/disjoint_set_union"
+      ],
+      "complexity": "O((V + Q) alpha(V))",
+      "invariant": "During DFS, completed subtrees merge into their parent via DSU with ancestor[rep] = u; offline query (u, v) resolves when v finishes.",
+      "cppNotes": "Great when memory is ultra-tight and queries are known offline, avoiding the N log N lifting table."
+    },
+    {
+      "id": "graph/edmonds_karp",
+      "title": "Maximum flow - Ford-Fulkerson and Edmonds-Karp",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/edmonds_karp.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "graph/breadth-first-search"
+      ],
+      "complexity": "O(V * E^2)",
+      "invariant": "Ford-Fulkerson augmenting along BFS shortest augmenting paths prevents unbounded ping-ponging and bounds phases to O(V*E).",
+      "cppNotes": "Store edges as even/odd pairs (e and e^1) in a flat vector so residual reverse edge lookup is simply e ^ 1."
+    },
+    {
+      "id": "graph/push-relabel",
+      "title": "Maximum flow - Push-relabel algorithm",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/push-relabel.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "graph/breadth-first-search"
+      ],
+      "complexity": "O(V^2 * E)",
+      "invariant": "Preflow allows excess at nodes with valid height invariant h[u] <= h[v] + 1 on residual edges, pushing downhill and relabeling.",
+      "cppNotes": "Highest-label selection heuristic dramatically outperforms FIFO push-relabel in practice."
+    },
+    {
+      "id": "graph/push-relabel-faster",
+      "title": "Maximum flow - Push-relabel algorithm improved",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/push-relabel-faster.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/push-relabel"
+      ],
+      "complexity": "O(V^2 * sqrt(E))",
+      "invariant": "Selecting highest active vertices plus gap relabeling and global relabeling avoids useless height climbs.",
+      "cppNotes": "Reset heights periodically with a reverse BFS from sink t every ~V relabels for huge speedups."
+    },
+    {
+      "id": "graph/dinic",
+      "title": "Maximum flow - Dinic's algorithm",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/dinic.html",
+      "layer": 3,
+      "core": true,
+      "deps": [
+        "graph/edmonds_karp",
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V^2 * E) / O(E sqrt(V))",
+      "invariant": "BFS builds a layered level graph; DFS pushes blocking flow using a current-arc pointer ptr[u] so dead edges are never revisited.",
+      "cppNotes": "Remember to reset ptr[] before DFS in each BFS phase; Dinic runs in O(E sqrt(V)) on unit-capacity / bipartite networks."
+    },
+    {
+      "id": "graph/mpm",
+      "title": "Maximum flow - MPM algorithm",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/mpm.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/dinic"
+      ],
+      "complexity": "O(V^3)",
+      "invariant": "MPM finds blocking flow in a Dinic level graph in O(V^2) by greedily pushing/pulling through the minimum-potential vertex.",
+      "cppNotes": "Useful on dense unit-time graphs where E ~ V^2; Dinic is usually shorter and equally fast on sparse graphs."
+    },
+    {
+      "id": "graph/flow_with_demands",
+      "title": "Flows with demands",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/flow_with_demands.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/dinic"
+      ],
+      "complexity": "O(Dinic)",
+      "invariant": "Shift edge capacities by c' = cap - demand, add super-source/sink balancing vertex deficits, and verify all super-edges saturate.",
+      "cppNotes": "For min-flow with demands, add infinite edge (t -> s), saturate super-edges, then push max flow backward from t to s."
+    },
+    {
+      "id": "graph/min_cost_flow",
+      "title": "Minimum-cost flow",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/min_cost_flow.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/edmonds_karp",
+        "graph/bellman_ford",
+        "graph/dijkstra_sparse"
+      ],
+      "complexity": "O(F * E log V)",
+      "invariant": "Repeatedly augment along the shortest-cost residual path; Johnson potentials pi[v] keep edge reduced costs non-negative for Dijkstra.",
+      "cppNotes": "Initialize Johnson potentials with SPFA/Bellman-Ford once if initial graph has negative costs; beware long long overflow."
+    },
+    {
+      "id": "graph/Assignment-problem-min-flow",
+      "title": "Assignment problem",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/Assignment-problem-min-flow.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/min_cost_flow"
+      ],
+      "complexity": "O(n^3)",
+      "invariant": "Min-weight bipartite matching is a unit-capacity min-cost max-flow from source -> left -> right -> sink.",
+      "cppNotes": "For dense n x n matrices, specialized Hungarian algorithm in O(n^3) avoids graph edge overhead."
+    },
+    {
+      "id": "graph/stoer_wagner_mincut",
+      "title": "Minimum cut - Stoer-Wagner algorithm",
+      "category": "Graphs",
+      "subcategory": "Flows and related problems",
+      "url": "https://cp-algorithms.com/graph/stoer_wagner_mincut.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/search-for-connected-components",
+        "graph/mst_prim"
+      ],
+      "complexity": "O(V^3)",
+      "invariant": "Maximum-adjacency search orders vertices greedily; the final two vertices (s, t) define an s-t min-cut before contracting s and t.",
+      "cppNotes": "Clean ~35-line implementation for global undirected min-cut without specifying s or t."
+    },
+    {
+      "id": "graph/bipartite-check",
+      "title": "Bipartite Graph Check",
+      "category": "Graphs",
+      "subcategory": "Matchings and related problems",
+      "url": "https://cp-algorithms.com/graph/bipartite-check.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/breadth-first-search"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "A graph is bipartite iff 2-coloring via BFS/DFS encounters zero same-color edges (no odd cycles).",
+      "cppNotes": "Iterate over ALL vertices 0..V-1 to handle disconnected graphs; DSU parity handles dynamic bipartite checks."
+    },
+    {
+      "id": "graph/kuhn_maximum_bipartite_matching",
+      "title": "Kuhn's Algorithm - Maximum Bipartite Matching",
+      "category": "Graphs",
+      "subcategory": "Matchings and related problems",
+      "url": "https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "graph/bipartite-check",
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V * E)",
+      "invariant": "Berge's theorem: matching is maximum iff no augmenting path exists; Kuhn DFS searches alternating paths from unmatched left vertices.",
+      "cppNotes": "Use a monotonically incrementing timer `used[v] == timer` instead of clearing `used` every DFS, plus greedy initial matching."
+    },
+    {
+      "id": "graph/hungarian-algorithm",
+      "title": "Hungarian Algorithm",
+      "category": "Graphs",
+      "subcategory": "Matchings and related problems",
+      "url": "https://cp-algorithms.com/graph/hungarian-algorithm.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/kuhn_maximum_bipartite_matching"
+      ],
+      "complexity": "O(n^3)",
+      "invariant": "Maintain dual potentials u[i] + v[j] <= a[i][j] so tight edges (equality) admit augmenting paths; adjust slacks by delta when stuck.",
+      "cppNotes": "Standard 1-indexed way[]/minv[] template solves n <= 500 in milliseconds; negate costs for max-weight matching."
+    },
+    {
+      "id": "graph/topological-sort",
+      "title": "Topological Sorting",
+      "category": "Graphs",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/graph/topological-sort.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "In a DAG, every edge (u, v) finishes v before u in DFS, so reversing DFS post-order gives a valid topological ordering.",
+      "cppNotes": "Kahn's BFS with a min-heap gives the lexicographically smallest topological ordering cleanly."
+    },
+    {
+      "id": "graph/edge_vertex_connectivity",
+      "title": "Edge connectivity / Vertex connectivity",
+      "category": "Graphs",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/graph/edge_vertex_connectivity.html",
+      "layer": 3,
+      "core": false,
+      "deps": [
+        "graph/dinic"
+      ],
+      "complexity": "O(V * Dinic)",
+      "invariant": "By Menger's theorem, edge connectivity equals min s-t max-flow over pairs; vertex connectivity splits each v into v_in -> v_out of cap 1.",
+      "cppNotes": "Fix one arbitrary vertex s and test (s, t) for all t != s to find global edge connectivity in V-1 flow calls."
+    },
+    {
+      "id": "graph/tree_painting",
+      "title": "Tree painting",
+      "category": "Graphs",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/graph/tree_painting.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "graph/lca",
+        "data_structures/segment_tree"
+      ],
+      "complexity": "O(log n) per op",
+      "invariant": "Flattening a tree with Euler-tour tin/tout intervals maps subtree and path-prefix queries onto a Segment Tree or Fenwick Tree.",
+      "cppNotes": "Add +1 at tin[v] and -1 at tout[v]+1 for root-to-v path sums, or use full HLD when arbitrary u-v path updates are needed."
+    },
+    {
+      "id": "graph/2SAT",
+      "title": "2-SAT",
+      "category": "Graphs",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/graph/2SAT.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "graph/strongly-connected-components"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Clause (a OR b) adds implications (~a -> b) and (~b -> a); satisfiable iff no variable x shares an SCC with ~x.",
+      "cppNotes": "Assign x = true iff comp[x] > comp[~x] in Kosaraju's topological SCC numbering (later in condensation DAG)."
+    },
+    {
+      "id": "graph/hld",
+      "title": "Heavy-light decomposition",
+      "category": "Graphs",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/graph/hld.html",
+      "layer": 3,
+      "core": true,
+      "deps": [
+        "graph/lca_binary_lifting",
+        "data_structures/segment_tree"
+      ],
+      "complexity": "O(log^2 n) per path",
+      "invariant": "Decompose each tree node's heaviest child into a contiguous Euler-tour heavy chain so any u-v path crosses <= log2(N) chains.",
+      "cppNotes": "Compute subtree sizes and swap adj[u][0] to the heavy child first so tin[] naturally lays out heavy paths contiguously."
+    },
+    {
+      "id": "graph/centroid_decomposition",
+      "title": "Centroid decomposition",
+      "category": "Graphs",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/graph/centroid_decomposition.html",
+      "layer": 3,
+      "core": true,
+      "deps": [
+        "graph/depth-first-search"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Removing a centroid (max subtree <= n/2) halves component size per level, bounding centroid tree depth to O(log n).",
+      "cppNotes": "Every path u-v passes through LCA(u, v) in the centroid tree; mark removed[] instead of deleting edges from adj[]."
+    },
+    {
+      "id": "sequences/rmq",
+      "title": "RMQ task (Range Minimum Query - the smallest element in an interval)",
+      "category": "Miscellaneous",
+      "subcategory": "Sequences",
+      "url": "https://cp-algorithms.com/sequences/rmq.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "data_structures/sparse-table",
+        "data_structures/segment_tree"
+      ],
+      "complexity": "O(1) static / O(log n) dynamic",
+      "invariant": "Range minimum is associative and idempotent, trading O(n log n) static space for O(1) vs O(log n) mutable updates.",
+      "cppNotes": "Use Sparse Table for static RMQ, Segment Tree for point/range updates, and DSU/Arpa's trick for offline RMQ in O(n alpha(n))."
+    },
+    {
+      "id": "others/maximum_average_segment",
+      "title": "Search the subsegment with the maximum/minimum sum",
+      "category": "Miscellaneous",
+      "subcategory": "Sequences",
+      "url": "https://cp-algorithms.com/others/maximum_average_segment.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(n)",
+      "invariant": "Kadane's algorithm tracks the minimum prefix sum seen so far: max_{l <= r} (pref[r] - pref[l-1]).",
+      "cppNotes": "Initialize ans = a[0] (not 0) if non-empty subarray is required on all-negative arrays."
+    },
+    {
+      "id": "sequences/k-th",
+      "title": "K-th order statistic in O(N)",
+      "category": "Miscellaneous",
+      "subcategory": "Sequences",
+      "url": "https://cp-algorithms.com/sequences/k-th.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(n) expected",
+      "invariant": "Quickselect partitions around a pivot and recurses into only the one side containing index k.",
+      "cppNotes": "In C++, simply call std::nth_element(a.begin(), a.begin() + k, a.end()) which uses Introselect (guaranteed O(n) worst-case)."
+    },
+    {
+      "id": "sequences/mex",
+      "title": "MEX task (Minimal Excluded element in an array)",
+      "category": "Miscellaneous",
+      "subcategory": "Sequences",
+      "url": "https://cp-algorithms.com/sequences/mex.html",
+      "layer": 0,
+      "core": true,
+      "deps": [],
+      "complexity": "O(n)",
+      "invariant": "For an array of length n, MEX <= n always holds, allowing frequency arrays or segment-tree binary search over [0..n].",
+      "cppNotes": "For offline range MEX queries, sweep r and store last_pos[v] in a Segment Tree supporting min_last_pos < l."
+    },
+    {
+      "id": "game_theory/games_on_graphs",
+      "title": "Games on arbitrary graphs",
+      "category": "Miscellaneous",
+      "subcategory": "Game Theory",
+      "url": "https://cp-algorithms.com/game_theory/games_on_graphs.html",
+      "layer": 1,
+      "core": true,
+      "deps": [
+        "graph/topological-sort",
+        "graph/breadth-first-search"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Backward BFS from terminal states marks a state Losing iff all outgoing moves go to Winning, and Winning iff >= 1 leads to Losing.",
+      "cppNotes": "Track out-degree counter deg[u] of undecided transitions; states remaining undecided after BFS ends are Draws."
+    },
+    {
+      "id": "game_theory/sprague-grundy-nim",
+      "title": "Sprague-Grundy theorem. Nim",
+      "category": "Miscellaneous",
+      "subcategory": "Game Theory",
+      "url": "https://cp-algorithms.com/game_theory/sprague-grundy-nim.html",
+      "layer": 2,
+      "core": true,
+      "deps": [
+        "game_theory/games_on_graphs",
+        "sequences/mex",
+        "algebra/bit-manipulation"
+      ],
+      "complexity": "O(V + E)",
+      "invariant": "Every impartial game position is equivalent to a Nim pile of size G(v) = mex{G(u) : v -> u}; disjunctive sums XOR Nim-values.",
+      "cppNotes": "Small-constraint Nim-values often follow a periodic pattern; print first 100 values locally to conjecture."
+    },
+    {
+      "id": "schedules/schedule_one_machine",
+      "title": "Scheduling jobs on one machine",
+      "category": "Miscellaneous",
+      "subcategory": "Schedules",
+      "url": "https://cp-algorithms.com/schedules/schedule_one_machine.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(n log n)",
+      "invariant": "Exchange argument proves greedy sorting by pairwise swap condition minimizes total completion/penalty cost.",
+      "cppNotes": "Example: minimize sum w_i * C_i by sorting descending by w_i / t_i (Smith's rule); cross-multiply to avoid floats."
+    },
+    {
+      "id": "schedules/schedule_two_machines",
+      "title": "Scheduling jobs on two machines",
+      "category": "Miscellaneous",
+      "subcategory": "Schedules",
+      "url": "https://cp-algorithms.com/schedules/schedule_two_machines.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(n log n)",
+      "invariant": "Johnson's rule minimizes 2-machine flow-shop makespan by ordering a_i <= b_i ascending by a_i before a_i > b_i descending by b_i.",
+      "cppNotes": "Equivalently sort by min(a_i, b_i) and place job at front if a_i <= b_i else at back."
+    },
+    {
+      "id": "schedules/schedule-with-completion-duration",
+      "title": "Optimal schedule of jobs given their deadlines and durations",
+      "category": "Miscellaneous",
+      "subcategory": "Schedules",
+      "url": "https://cp-algorithms.com/schedules/schedule-with-completion-duration.html",
+      "layer": 2,
+      "core": false,
+      "deps": [
+        "schedules/schedule_one_machine",
+        "data_structures/randomized_heap"
+      ],
+      "complexity": "O(n log n)",
+      "invariant": "Sort jobs by deadline d_i; greedily include each job and if total time exceeds d_i, drop the longest job in a max-heap.",
+      "cppNotes": "Use std::priority_queue<int> (Moore-Hodgson algorithm) for ~12 lines of code."
+    },
+    {
+      "id": "others/tortoise_and_hare",
+      "title": "Tortoise and Hare Algorithm (Linked List cycle detection)",
+      "category": "Miscellaneous",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/others/tortoise_and_hare.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(mu + lambda), O(1) space",
+      "invariant": "Slow (+1) and fast (+2) pointers meet inside the cycle at a multiple of cycle length lambda; resetting slow finds cycle start mu.",
+      "cppNotes": "Great when state space is too huge for a hash set (e.g., Pollard's rho or functional graph periodicity)."
+    },
+    {
+      "id": "others/josephus_problem",
+      "title": "Josephus problem",
+      "category": "Miscellaneous",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/others/josephus_problem.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(n) or O(k log n)",
+      "invariant": "Removing the k-th person shifts remaining indices cyclically: J(n, k) = (J(n-1, k) + k) % n with J(1, k) = 0.",
+      "cppNotes": "When n is up to 10^18 and k is small, skip full rounds of floor(n / k) deletions per recursion step in O(k log n)."
+    },
+    {
+      "id": "others/15-puzzle",
+      "title": "15 Puzzle Game: Existence Of The Solution",
+      "category": "Miscellaneous",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/others/15-puzzle.html",
+      "layer": 0,
+      "core": false,
+      "deps": [],
+      "complexity": "O(1) / O(n^2)",
+      "invariant": "Inversion parity plus blank-row parity (from bottom) is invariant under every legal tile slide.",
+      "cppNotes": "Only half of all 16! configurations are reachable from the solved state; generalize similarly for any N x N grid."
+    },
+    {
+      "id": "others/stern_brocot_tree_farey_sequences",
+      "title": "The Stern-Brocot Tree and Farey Sequences",
+      "category": "Miscellaneous",
+      "subcategory": "Miscellaneous",
+      "url": "https://cp-algorithms.com/others/stern_brocot_tree_farey_sequences.html",
+      "layer": 1,
+      "core": false,
+      "deps": [
+        "algebra/euclid-algorithm",
+        "algebra/continued-fractions"
+      ],
+      "complexity": "O(log max(p, q))",
+      "invariant": "Mediant (a+c)/(b+d) preserves determinant bc - ad = 1, generating every positive reduced fraction exactly once in a BST.",
+      "cppNotes": "Binary search along L/R runs in continued-fraction chunks (jump by floor steps) instead of unit steps to keep complexity O(log N)."
+    }
+  ]
+}
